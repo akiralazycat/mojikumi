@@ -49,16 +49,6 @@ export function StartPage({
       </section>
 
       <div className="docs-layout">
-        <aside className="docs-index">
-          <p>{start.indexLabel}</p>
-          {start.guides.map((guide) => (
-            <a key={guide.id} href={`#${guide.id}`}>
-              {guide.navLabel}
-            </a>
-          ))}
-          <a href={`#${start.trouble.id}`}>{start.trouble.navLabel}</a>
-        </aside>
-
         <article className="docs-content start-content">
           {start.guides.map((guide) => (
             <GuideSection key={guide.id} guide={guide} dictionary={dictionary} />

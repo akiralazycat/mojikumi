@@ -10,7 +10,6 @@ export const ja: Dictionary = {
     titleTemplate: "%s — Mojikumi",
     description:
       "ブラウザの実装だけでは揃いきらない日本語の字組みを、標準CSSを土台に整えるライブラリです。括弧まわりの空白や和欧文間の間隔を、本文の文字列を書き換えずに調整します。",
-    ogAlt: "Mojikumi — Webの日本語を端正にする"
   },
   nav: {
     label: "メインナビゲーション",
@@ -20,6 +19,8 @@ export const ja: Dictionary = {
     playground: "Playground",
     benchmarks: "Benchmarks",
     github: "GitHub",
+    contents: "目次",
+    chapterCount: "{count}章",
     menu: "メニュー",
     close: "閉じる",
     settings: "表示設定"
@@ -47,15 +48,12 @@ export const ja: Dictionary = {
     title: "Mojikumi — Webの日本語を端正にする",
     description:
       "ブラウザの実装だけでは揃いきらない日本語の字組みを、標準CSSを土台に整えるライブラリです。括弧まわりの空白や和欧文間の間隔を、本文の文字列を書き換えずに調整します。",
-    eyebrow: "Japanese typography compatibility layer",
-    headlineLead: "Webの日本語を",
-    headlineAccent: "端正にする",
-    lead: "日本語の本文をWebに載せると、括弧の前後が間延びし、和文と欧文の境目が窮屈になります。Mojikumiは、ブラウザの実装だけでは揃いきらないこの差を標準CSSの上で補い、本文の字面を整えます。文字列そのものは書き換えないため、コピーした文章も読み上げの内容も元のままです。",
+    heading: "日本語組版",
+    lead: "Mojikumiは、Webの日本語を読みやすく整えるライブラリです。本文を書き換えずに、括弧や句読点の余白、和文と欧文の間隔を調整します。",
     primaryAction: "自分のサイトへ入れる",
     secondaryAction: "Playgroundで試す",
-    specimenLabel: "TYPE SAMPLE / 01",
-    specimenText:
-      "『美しい本文』は、文字そのものだけでなく、文字と文字のあいだに宿ります。",
+    usage: "使い方",
+    cssGuide: "CSSの使い方を読む",
     principles: {
       eyebrow: "Principles",
       title: "標準実装を活かし、足りない分だけを補う",
@@ -90,16 +88,17 @@ export const ja: Dictionary = {
       ]
     },
     compare: {
-      eyebrow: "Before / After",
-      title: "半字ぶんの差が、読み心地を変える",
-      body: "同じ文章を、約物調整なしの状態とMojikumiを適用した状態で並べています。括弧の前後や句読点のあとに空いていた半字ぶんの空白が詰まり、字面のムラが消えて一行に入る字数が増えます。",
-      sampleText:
-        "『日本語組版処理の要件（JLREQ）』は、行末に置いた終わり括弧類や句読点について「その後ろを原則として二分アキとする」と定めたうえで、行の調整処理で詰めてベタ組にしてもよい、と述べています〈W3C技術ノート、2012年、3.1.9〉。約物が連続する箇所、たとえば「『引用』」や〈補足（注記）〉でアキを重ねないのも、同じ体裁上の判断です。",
-      beforeLabel: "約物調整なし",
-      beforeNote: "括弧が隣り合う箇所に、半字ぶんの空白がふたつ分そのまま残った状態です。",
-      afterLabel: "Mojikumi",
-      afterNote: "その重なりを半字ぶん詰め、和文と欧文のあいだには逆に間隔を挿入します。",
-      link: "Playgroundでもっと試す"
+      before: "適用前",
+      punctuation: "約物の解説",
+      sunlight: "木漏れ日",
+      lightYear: "光年",
+      rain: "雨の随筆",
+      cat: "夏目漱石『吾輩は猫である』",
+      play: "自動再生",
+      pause: "一時停止",
+      previous: "前の例文",
+      next: "次の例文",
+      highlight: "差分を表示"
     },
     closing: {
       eyebrow: "See the difference",
@@ -390,6 +389,7 @@ export const ja: Dictionary = {
     sections: [
       {
         id: "script",
+        group: "基本の導入",
         index: "01",
         title: "スクリプトタグで使う",
         navLabel: "スクリプトタグ",
@@ -446,6 +446,7 @@ const instance = mojikumi(".article", {
       },
       {
         id: "react",
+        group: "フレームワーク",
         index: "04",
         title: "Reactで使う",
         navLabel: "React",
@@ -541,6 +542,7 @@ export default {
       },
       {
         id: "presets",
+        group: "組版の設定",
         index: "09",
         title: "プリセットを選ぶ",
         navLabel: "プリセット",
@@ -602,6 +604,7 @@ export default {
       },
       {
         id: "api",
+        group: "APIと運用",
         index: "12",
         title: "プログラムから操作する",
         navLabel: "API",

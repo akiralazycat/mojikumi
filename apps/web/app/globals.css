@@ -9,9 +9,9 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/YakuHanJP-Regular.woff2") format("woff2");
-  unicode-range: U+3001, U+3002, U+3008, U+3009, U+300a, U+300b, U+300c,
-    U+300d, U+300e, U+300f, U+3010, U+3011, U+3014, U+3015, U+30fb, U+ff01,
-    U+ff08, U+ff09, U+ff1a, U+ff1b, U+ff1f, U+ff3b, U+ff3d, U+ff5b, U+ff5d;
+  unicode-range: U+3001, U+3002, U+3008, U+3009, U+300a, U+300b, U+300c, U+300d, U+300e, U+300f,
+    U+3010, U+3011, U+3014, U+3015, U+30fb, U+ff01, U+ff08, U+ff09, U+ff1a, U+ff1b, U+ff1f,
+    U+ff3b, U+ff3d, U+ff5b, U+ff5d;
 }
 
 @font-face {
@@ -20,19 +20,19 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/YakuHanMP-Regular.woff2") format("woff2");
-  unicode-range: U+3001, U+3002, U+3008, U+3009, U+300a, U+300b, U+300c,
-    U+300d, U+300e, U+300f, U+3010, U+3011, U+3014, U+3015, U+30fb, U+ff01,
-    U+ff08, U+ff09, U+ff1a, U+ff1b, U+ff1f, U+ff3b, U+ff3d, U+ff5b, U+ff5d;
+  unicode-range: U+3001, U+3002, U+3008, U+3009, U+300a, U+300b, U+300c, U+300d, U+300e, U+300f,
+    U+3010, U+3011, U+3014, U+3015, U+30fb, U+ff01, U+ff08, U+ff09, U+ff1a, U+ff1b, U+ff1f,
+    U+ff3b, U+ff3d, U+ff5b, U+ff5d;
 }
 
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f5f0ea;
+  --bg: #fdfaf6;
   --bg-deep: #e9dfd6;
   --ink: #251c1d;
   --muted: #716466;
-  --muted-soft: #95888a;
+  --muted-soft: #77696a;
   --primary: #702735;
   --primary-solid: #702735;
   --primary-strong: #551b27;
@@ -48,45 +48,23 @@
   --glass-border: rgba(112, 73, 78, 0.16);
   --surface-solid: #fdfaf6;
   --field: rgba(255, 252, 248, 0.54);
-  --code-bg: #24191c;
-  --code-ink: #f4e9e6;
-  --code-keyword: #e6a2ad;
-  --code-string: #d7b183;
-  --code-tag: #f0cdb8;
-  --code-attr: #bda9a8;
-  --code-number: #dcae9a;
-  --code-punct: #93807f;
-  --code-comment: #7a6668;
-  --surface-shadow:
-    0 20px 70px rgba(90, 43, 52, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.76);
-  --surface-shadow-soft:
-    0 12px 38px rgba(90, 43, 52, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.66);
-  --blur: blur(22px) saturate(1.22);
-  --font-display:
-    var(--font-shippori-mincho), "Yu Mincho", "Hiragino Mincho ProN", serif;
-  --font-ui:
-    var(--font-zen-maru-gothic), "Hiragino Sans", "Yu Gothic", sans-serif;
+  --code-bg: #f5f0ea;
+  --code-ink: var(--ink);
+  --code-keyword: var(--primary);
+  --code-string: light-dark(#795622, #d7b183);
+  --code-tag: var(--primary);
+  --code-attr: var(--muted);
+  --code-number: var(--primary);
+  --code-punct: var(--muted);
+  --code-comment: var(--muted);
+  --font-display: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-ui: "Zen Maru Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
   /* The gothic YakuHanJP was cut from: used only by the Playground comparison,
      so its punctuation sits on the text it was designed against. */
-  --font-yakuhan-sans:
-    var(--font-noto-sans-jp), "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-yakuhan-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-code: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --radius-card: 28px;
-  --radius-control: 15px;
-  /* The air an article leaves around itself, and the footer's own run-up. */
-  --article-band: 72px;
-  --footer-gap: 40px;
-  /*
-   * The rhythm between cards standing one above the other. A card carries its
-   * own padding — 30/34px on a phone, up to 86px on a wide screen — and the
-   * space between two of them has to read as wider than the space inside one,
-   * or the stack closes into a single slab with rules drawn across it. Sitting
-   * side by side they need far less, because the eye already has a vertical
-   * edge to divide them; that gutter stays at the 14px each grid declares.
-   */
-  --card-stack-gap: clamp(24px, 2.4vw, 40px);
+  --radius-card: 12px;
+  --radius-control: 8px;
   --ease: cubic-bezier(0.22, 0.9, 0.3, 1);
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
   background: var(--bg);
@@ -118,12 +96,6 @@
   --field: rgba(14, 9, 11, 0.42);
   --code-bg: #0d090b;
   --code-ink: #f4e9e6;
-  --surface-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.055);
-  --surface-shadow-soft:
-    0 14px 44px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -151,19 +123,13 @@
     --field: rgba(14, 9, 11, 0.42);
     --code-bg: #0d090b;
     --code-ink: #f4e9e6;
-    --surface-shadow:
-      0 24px 80px rgba(0, 0, 0, 0.34),
-      inset 0 1px 0 rgba(255, 255, 255, 0.055);
-    --surface-shadow-soft:
-      0 14px 44px rgba(0, 0, 0, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.045);
   }
 }
 
 /*
  * Type scale.
  * --text-*    UI steps (Zen Maru Gothic): labels, body copy, controls.
- * --display-* headline steps (Shippori Mincho); they scale with the viewport
+ * --display-* 404 headline steps; they scale with the viewport
  *             and are re-declared per breakpoint and per :lang below.
  */
 :root {
@@ -178,18 +144,11 @@
   --text-3xl: 22px;
   --text-4xl: 25px;
   --text-lead: clamp(15px, 1.4vw, 18px);
-  --display-1: clamp(52px, 6.1vw, 90px);
   --display-2: clamp(40px, 4.9vw, 68px);
   --display-3: clamp(30px, 3.6vw, 52px);
-  --display-4: clamp(26px, 2.6vw, 38px);
-  --display-5: clamp(23px, 2.2vw, 30px);
-  --display-6: clamp(22px, 2vw, 28px);
-  --display-mark: clamp(48px, 4.4vw, 64px);
-  --display-quote: clamp(16px, 1.4vw, 19px);
 }
 
 :lang(en) {
-  --display-1: clamp(40px, 4.8vw, 72px);
   --display-2: clamp(36px, 4.3vw, 60px);
 }
 
@@ -211,49 +170,8 @@ html {
 }
 
 body {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--bg), transparent 1%), var(--bg));
   color: var(--ink);
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  overflow-x: clip;
-  position: relative;
-}
-
-body::before {
-  background-image:
-    radial-gradient(circle at center, color-mix(in srgb, var(--ink), transparent 94%) 0 0.5px, transparent 0.7px);
-  background-size: 5px 5px;
-  content: "";
-  inset: 0;
-  opacity: 0.2;
-  pointer-events: none;
-  position: fixed;
-  z-index: -1;
-}
-
-.ambient-wash {
-  background:
-    radial-gradient(
-      ellipse 58vw 55vh at -5% 7%,
-      color-mix(in srgb, var(--primary) 23%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 50vw 62vh at 104% 30%,
-      color-mix(in srgb, var(--gold) 16%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 48vw 50vh at 54% 104%,
-      color-mix(in srgb, var(--primary-bright) 12%, transparent),
-      transparent 72%
-    );
-  inset: 0;
-  pointer-events: none;
-  position: fixed;
-  z-index: -2;
 }
 
 a {
@@ -289,75 +207,25 @@ input[type="range"] {
 }
 
 /*
- * Running text is set justified, the way a book would be. Japanese fills a
- * measure evenly because almost every character is the same width and a line
- * may break between any two of them, so the last line is left ragged on its own
- * and needs no text-align-last.
- *
- * Only prose is listed here. Code keeps its own alignment because a stretched
- * line would move the indentation, and labels, headings and controls are short
- * enough that justifying them only opens gaps.
- *
- * The Playground cards are not in here. Their alignment follows the preset
- * being demonstrated — the three comparison cards inline it, the Mojikumi card
- * lets the preset decide — because a rule here would win over both and the
- * preset picker would change nothing anyone could see.
- */
-.hero-copy,
-.section-heading > p:not(.eyebrow),
-.closing-panel > p:not(.eyebrow),
-.principle-grid p,
-.compare-card > p,
-.docs-content p,
-.docs-content li,
-.legal-content p,
-.legal-content li,
-.benchmark-status p,
-.benchmark-results p,
-.method-note p,
-.benchmark-grid dd,
-.comparison-credit {
-  text-align: justify;
-}
-
-/*
- * The gap above the sticky header. One token for the two rules that have to
- * agree: the shell's top padding, which sets where the header starts, and the
- * header's own `top`, which sets where it pins. Any difference between them is
- * spent as a jump on the first scroll, so the breakpoint that tightens the gap
- * re-declares this rather than either rule. It is deliberately not in the
- * palette block at the top of the file: that block is `:root,
- * :root[data-theme="light"]`, and the extra attribute would outweigh a plain
- * `:root` override inside a media query.
- */
-:root {
-  --header-inset: 14px;
-}
-
-/*
- * Page gutters ramp with the viewport: ~14px each side on a phone, ~56px on a
- * wide screen, where the measure also stops growing.
- */
-.site-header,
-.site-footer,
-main {
-  margin-inline: auto;
-  width: min(calc(100% - clamp(28px, 7.8vw, 112px)), 1320px);
-}
-
-.site-shell {
-  min-height: 100vh;
-  padding-top: var(--header-inset);
-}
-
-/*
  * Driven by PageTransition, which holds the incoming page at the `enter` state
  * until the navigation work has drained. The resting state carries the
  * transition, so the reduced-motion rule that cuts every duration lands the
  * page on it at once rather than leaving it faded out.
  */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="shown"] {
+    animation: settle-in 200ms var(--ease-out);
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0.65;
+  }
+}
+
 .page-transition {
-  transition: opacity 460ms var(--ease-out);
+  transition: opacity 200ms var(--ease-out);
 }
 
 .page-transition[data-page-state="enter"] {
@@ -365,921 +233,441 @@ main {
   transition: none;
 }
 
-/*
- * Sections settle in as they come up the viewport. The resting state is the
- * visible one and nothing here is scoped to a class the server does not send,
- * so a page that never runs the script — or a reader who asked for less motion
- * — gets the finished layout on the first paint.
- *
- * This used to ride a `view()` scroll timeline, which reads much better but
- * has no way to correct itself: the timeline samples the progress of a section
- * against the layout of the moment, and when the layout moves afterwards —
- * a webfont swapping in, the Mojikumi runtime rewriting a paragraph — nothing
- * resamples it unless the reader happens to scroll again. A section could sit
- * at whatever fraction of the fade it had reached and stay there, which is
- * exactly the half-faded CTA that kept showing up. So the reveal is a latch
- * now: useSectionReveal hides a section only while the observer reports it off
- * screen, and releases it the first time it intersects and stops watching it.
- * Progress only ever moves toward visible, so a later layout shift has nothing
- * left to corrupt.
- */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal="pending"] {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-
-  /*
-   * A one-shot animation with no fill, rather than a transition on a resting
-   * state. It means `shown` declares nothing that outlives the fade: the
-   * section is back to its own opacity and its own transform the moment the
-   * animation ends, so a card that leans on a transform of its own — the hover
-   * lift on .start-choice — keeps it, and the transition it declares for that
-   * lift is not competing with one from here. Having no fill also means the
-   * fade cannot outlast itself: once the 620ms are up the section is held at
-   * nothing at all, rather than pinned to a value this rule chose for it.
-   */
-  [data-reveal="shown"] {
-    animation: settle-in 620ms var(--ease-out);
-  }
+body {
+  font-weight: 500;
+  line-height: 1.85;
 }
 
-@keyframes settle-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
+.site-shell {
+  --measure: 600px;
+  --rail: 248px;
+  max-width: calc(var(--measure) + 2 * var(--rail) + 48px);
+  margin: auto;
+  padding: 64px 24px;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--measure)) minmax(0, 1fr);
+  align-items: start;
+}
+
+.site-shell:has(.page-shell-wide) {
+  --measure: 1050px;
+  --rail: 208px;
+}
+
+.page-transition,
+.site-footer {
+  grid-column: 2;
+  min-width: 0;
 }
 
 .site-header {
-  align-items: center;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 24px;
-  box-shadow: var(--surface-shadow-soft);
-  display: flex;
-  justify-content: space-between;
-  min-height: 66px;
-  padding: 8px 10px 8px 14px;
+  width: 184px;
   position: sticky;
-  top: var(--header-inset);
-  transform: translateZ(0);
-  z-index: 50;
+  top: 40px;
+  max-height: calc(100dvh - 64px);
+  overflow: auto;
+  scrollbar-width: thin;
+  grid-row: 1 / 3;
 }
 
 .brand {
+  display: inline-flex;
   align-items: center;
-  display: flex;
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  gap: 11px;
-  letter-spacing: 0.01em;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
   text-decoration: none;
+  line-height: 32px;
 }
 
 .brand-mark {
-  align-items: center;
-  background: var(--primary-solid);
-  border: 1px solid color-mix(in srgb, #fff, transparent 74%);
-  border-radius: 15px;
-  box-shadow:
-    0 8px 20px color-mix(in srgb, var(--primary), transparent 72%);
-  color: #fff8f5;
-  display: inline-flex;
-  font-family: var(--font-display);
-  font-size: var(--text-4xl);
-  height: 42px;
-  justify-content: center;
-  line-height: 1;
-  overflow: hidden;
-  width: 42px;
+  background: url("./icon.svg") center / contain no-repeat;
+  width: 28px;
+  height: 28px;
 }
 
-.header-actions,
-.header-nav {
-  align-items: center;
-  display: flex;
-}
-
-.header-actions {
-  gap: clamp(18px, 2.4vw, 32px);
-}
-
-.header-nav {
-  gap: clamp(14px, 2.4vw, 32px);
-}
-
-.header-nav a {
-  color: var(--muted);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  position: relative;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.header-nav a::after {
-  background: var(--primary);
-  bottom: -8px;
-  content: "";
-  height: 1px;
-  left: 0;
-  position: absolute;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 220ms var(--ease-out);
-  width: 100%;
-}
-
-.header-nav a:hover,
-.header-nav a:focus-visible {
-  color: var(--primary);
-}
-
-.header-nav a:hover::after,
-.header-nav a:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* Anchor the panel to the header bar rather than to the trigger, so the gap
-   below the bar does not shrink by however much the trigger is inset. */
-.header-menu {
-  position: static;
-}
-
-.header-menu-trigger {
-  align-items: center;
-  background: color-mix(in srgb, var(--glass-strong), transparent 8%);
-  border: 1px solid var(--glass-border);
-  border-radius: 15px;
-  color: var(--muted);
-  display: inline-flex;
-  flex: none;
-  height: 42px;
-  justify-content: center;
-  padding: 0;
-  transition:
-    background 220ms var(--ease-out),
-    border-color 220ms var(--ease-out),
-    color 220ms var(--ease-out);
-  width: 42px;
-}
-
-.header-menu-trigger:hover,
-.header-menu-trigger[aria-expanded="true"] {
-  border-color: var(--line-strong);
-  color: var(--primary);
-}
-
-.header-menu-mark {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 500;
-  height: 22px;
-  line-height: 1;
-  position: relative;
-  width: 22px;
-}
-
-.header-menu-mark span {
-  display: block;
-  position: absolute;
-}
-
-/* The kana fills its em box; the Latin cap does not, so it is nudged to sit
-   on the same optical margin as the kana on the opposite corner. */
-.header-menu-mark span:first-child {
-  font-size: 15px;
-  inset: -1px auto auto -2px;
-}
-
-.header-menu-mark span:last-child {
-  font-size: 12px;
-  inset: auto 1px -3px auto;
-  opacity: 0.8;
-}
-
-.header-menu-icon {
+.header-menu,
+.reading-bar {
   display: none;
 }
-
 .header-panel {
-  animation: header-panel-in 180ms var(--ease-out);
-  background: var(--surface-solid);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  box-shadow: var(--surface-shadow);
-  display: grid;
-  gap: 16px;
-  inset: calc(100% + 12px) 0 auto auto;
-  max-height: calc(100svh - 96px);
-  overflow-y: auto;
-  padding: 16px;
-  position: absolute;
-  width: 240px;
-  z-index: 10;
+  margin-top: 24px;
 }
-
-@keyframes header-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
-.header-panel-nav {
-  display: none;
-}
-
-.header-panel-nav a {
-  align-items: center;
-  background: color-mix(in srgb, var(--ink), transparent 97%);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-control);
-  color: var(--ink);
-  display: flex;
-  font-size: var(--text-md);
-  min-height: 46px;
-  padding: 0 14px;
+.header-panel nav a,
+.header-panel small {
+  display: block;
   text-decoration: none;
-  transition:
-    background 220ms var(--ease-out),
-    border-color 220ms var(--ease-out),
-    color 220ms var(--ease-out);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 30px;
 }
 
-.header-panel-nav a:hover,
-.header-panel-nav a:focus-visible {
-  background: var(--primary-soft);
-  border-color: color-mix(in srgb, var(--primary), transparent 76%);
+.header-panel small {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.header-panel a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.section-nav {
+  margin: 10px 0 10px 10px;
+  border-left: 1px solid var(--line);
+}
+
+.section-nav a {
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 27px;
+}
+
+.section-nav a[aria-current] {
+  box-shadow: -2px 0 var(--primary);
   color: var(--primary);
 }
 
-.header-panel-row {
-  display: grid;
-  gap: 8px;
-}
-
-.header-panel-row p {
-  color: var(--muted);
-  font-size: var(--text-2xs);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  margin: 0;
-}
-
-.header-panel .pill-toggle > button,
-.header-panel .pill-toggle > a {
-  height: 36px;
-  width: auto;
-}
-
+.settings,
 .pill-toggle {
-  background: color-mix(in srgb, var(--glass-strong), transparent 8%);
-  border: 1px solid var(--glass-border);
-  border-radius: 15px;
-  display: grid;
-  flex: none;
-  gap: 3px;
-  grid-template-columns: 1fr 1fr;
-  padding: 3px;
-}
-
-.pill-toggle > button,
-.pill-toggle > a {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-radius: 11px;
-  color: var(--muted);
   display: flex;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  height: 32px;
-  justify-content: center;
-  letter-spacing: 0.04em;
-  padding: 0;
-  text-decoration: none;
-  transition:
-    background 220ms var(--ease-out),
-    color 220ms var(--ease-out),
-    box-shadow 220ms var(--ease-out);
-  width: 32px;
+  align-items: center;
 }
 
-.pill-toggle > button[aria-pressed="true"],
-.pill-toggle > a[data-active="true"] {
-  background: var(--primary-solid);
-  box-shadow: 0 5px 14px color-mix(in srgb, var(--primary), transparent 68%);
-  color: #fff8f5;
+.settings {
+  margin-top: 20px;
+  gap: 10px;
+}
+.pill-toggle + .pill-toggle {
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+}
+.settings :is(a, button) {
+  background: none;
+  border: none;
+  padding: 0;
+  min-width: 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.header-panel a:hover,
+.settings button:hover,
+.settings [aria-pressed="true"],
+.settings [aria-current] {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .site-footer {
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  margin-top: var(--footer-gap);
-  padding-block: 54px 40px;
-}
-
-.footer-main {
-  display: grid;
-  gap: clamp(38px, 6vw, 90px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-}
-
-.footer-brand {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
-}
-
-.footer-brand .brand {
-  font-size: var(--text-xl);
-}
-
-.footer-brand .brand-mark {
-  border-radius: 13px;
-  font-size: var(--text-3xl);
-  height: 36px;
-  width: 36px;
-}
-
-.footer-brand p {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  letter-spacing: 0.02em;
-  margin: 0;
-  max-width: 24em;
-}
-
-.footer-note {
-  color: var(--muted-soft);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-}
-
-.footer-links {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.footer-links nav {
-  align-content: start;
-  display: grid;
-  gap: 11px;
-}
-
-.footer-heading {
-  color: var(--primary);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  margin: 0 0 3px;
-  text-transform: uppercase;
-}
-
-.footer-links a {
-  align-items: center;
-  color: var(--muted);
-  display: inline-flex;
-  font-size: var(--text-sm);
-  gap: 7px;
-  text-decoration: none;
-  transition: color 220ms var(--ease-out);
-  width: fit-content;
-}
-
-.footer-links a:hover,
-.footer-links a:focus-visible {
-  color: var(--primary);
-}
-
-.footer-bottom {
-  align-items: center;
-  border-top: 1px solid var(--line);
-  color: var(--muted-soft);
   display: flex;
   flex-wrap: wrap;
-  font-size: var(--text-xs);
-  gap: 10px;
-  letter-spacing: 0.05em;
-  margin-top: 46px;
-  padding-top: 22px;
-}
-
-.footer-dot {
-  background: currentColor;
-  border-radius: 50%;
-  height: 3px;
-  opacity: 0.5;
-  width: 3px;
-}
-
-.footer-credit {
-  color: var(--muted-soft);
-  font-size: var(--text-xs);
-  letter-spacing: 0.03em;
-  margin-inline-start: auto;
-  opacity: 0.85;
-}
-
-.eyebrow {
-  color: var(--primary);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  margin: 0 0 16px;
-  text-transform: uppercase;
-}
-
-.home-hero {
-  align-items: center;
-  container-type: inline-size;
-  display: grid;
-  gap: 0 clamp(40px, 5.4vw, 86px);
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.8fr);
-  min-height: min(780px, calc(100svh - 100px));
-  padding: clamp(80px, 11vw, 150px) clamp(0px, 2vw, 30px) 100px;
-  position: relative;
-}
-
-.home-hero > :not(.hero-specimen) {
-  grid-column: 1;
-}
-
-.home-hero h1,
-.page-intro h1 {
-  font-family: var(--font-display);
-  font-size: var(--display-1);
-  font-weight: 500;
-  letter-spacing: -0.055em;
-  line-height: 1.12;
-  margin: 0;
-  word-break: auto-phrase;
-}
-
-/*
- * The hero headline is set as two deliberate lines. Cap its size against the
- * container so neither line can spill onto a row of its own on a narrow
- * screen — at 375px the first line had about 1.5% to spare once the
- * Japanese/Latin space is inserted — and forbid a break inside a phrase.
- * Latin headlines are longer and wrap between words, so the cap only ever
- * binds on the Japanese one.
- */
-.home-hero h1 {
-  font-size: min(var(--display-1), 13.2cqw);
-  word-break: keep-all;
-}
-
-:lang(en) .section-heading h2,
-:lang(en) .closing-panel h2,
-:lang(en) .next-step h2,
-:lang(en) .method-note h2 {
-  letter-spacing: -0.02em;
-}
-
-.home-hero h1 em {
-  color: var(--primary);
-  font-style: normal;
-  font-weight: 500;
-}
-
-.hero-copy {
-  color: var(--muted);
-  font-family: var(--font-ui);
-  font-size: var(--text-lead);
-  line-height: 2.05;
-  margin: 34px 0 0;
-  max-width: 640px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 32px;
-}
-
-.button {
-  align-items: center;
-  border-radius: 14px;
-  display: inline-flex;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  justify-content: center;
-  letter-spacing: 0.03em;
-  min-height: 50px;
-  padding: 0 24px;
-  text-decoration: none;
-  transition:
-    transform 400ms var(--ease-out),
-    box-shadow 400ms var(--ease-out),
-    background 400ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .button:hover {
-    transform: translateY(-1px);
-    transition-duration: 240ms;
-  }
-
-  .button-primary:hover {
-    box-shadow: 0 16px 34px color-mix(in srgb, var(--primary), transparent 64%);
-  }
-
-  .button-secondary:hover {
-    box-shadow: var(--surface-shadow);
-  }
-}
-
-.button-primary {
-  background: var(--primary-solid);
-  box-shadow: 0 12px 30px color-mix(in srgb, var(--primary), transparent 70%);
-  color: #fff8f5;
-}
-
-.button-secondary {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--surface-shadow-soft);
-}
-
-.hero-specimen {
-  align-items: start;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background:
-    linear-gradient(145deg, var(--glass-strong), var(--glass-faint));
-  border: 1px solid var(--glass-border);
-  border-radius: 34px;
-  box-shadow: var(--surface-shadow);
-  display: grid;
-  gap: 22px;
-  grid-column: 2;
-  grid-row: 1 / span 4;
-  grid-template-columns: auto 1fr;
-  overflow: hidden;
-  padding: clamp(28px, 4vw, 48px);
-  position: relative;
-}
-
-.hero-specimen::before {
-  content: none;
-}
-
-.hero-specimen::after {
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  content: "";
-  height: 180px;
-  position: absolute;
-  right: -80px;
-  top: -90px;
-  width: 180px;
-}
-
-/*
- * Opening brackets carry a half-em of built-in space on their left. The
- * decorative mark is excluded from the runtime pass, so trim it here with the
- * same amount Mojikumi itself would apply.
- */
-.mjk-trim-start {
-  margin-inline-start: var(--mjk-punctuation-adjustment, -0.5em);
-}
-
-.hero-specimen-mark {
-  color: var(--primary);
-  font-family: var(--font-display);
-  font-size: var(--display-mark);
-  line-height: 0.9;
-}
-
-.hero-specimen small {
-  color: var(--gold);
-  font-size: var(--text-3xs);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.hero-specimen p {
-  font-family: var(--font-display);
-  font-size: var(--display-quote);
-  line-height: 2.05;
-  margin: 22px 0 0;
-  text-indent: 0;
-}
-
-.section-block {
+  gap: 6px 16px;
   border-top: 1px solid var(--line);
-  padding: clamp(76px, 9vw, 130px) clamp(0px, 2vw, 30px);
-}
-
-.section-heading {
-  max-width: 720px;
-}
-
-.section-heading h2,
-.closing-panel h2,
-.next-step h2,
-.method-note h2 {
-  font-family: var(--font-display);
-  font-size: var(--display-3);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.35;
-  margin: 0;
-  /* Break Japanese headings at phrase boundaries where the browser can. */
-  word-break: auto-phrase;
-}
-
-.section-heading > p:not(.eyebrow),
-.closing-panel > p:not(.eyebrow) {
-  color: var(--muted);
-  line-height: 2;
-}
-
-.principle-grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(3, 1fr);
+  padding-top: 20px;
   margin-top: 60px;
-}
-
-.principle-grid article {
-  align-content: start;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow-soft);
-  display: grid;
-  gap: 22px 0;
-  padding: 30px clamp(26px, 3vw, 40px) 34px;
-  transition:
-    border-color 400ms var(--ease-out),
-    box-shadow 400ms var(--ease-out),
-    transform 400ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .principle-grid article:hover {
-    border-color: var(--line-strong);
-    box-shadow: var(--surface-shadow);
-    transform: translateY(-2px);
-    transition-duration: 240ms;
-  }
-}
-
-/*
- * One index mark for the whole site: the Principles cards, the Docs sections
- * and the Playground's four samples all count in the same italic mincho
- * numerals, always zero-padded.
- */
-.index-mark,
-.section-number,
-.sample-index {
-  color: var(--muted-soft);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-style: italic;
-  line-height: 1;
-}
-
-.principle-grid h3 {
-  font-family: var(--font-display);
-  font-size: var(--display-5);
-  font-weight: 500;
-  margin: 0;
-}
-
-.principle-grid p {
+  font-size: 12px;
   color: var(--muted);
-  font-size: var(--text-md);
-  line-height: 1.95;
-  margin: -6px 0 0;
 }
 
-.compare-pair {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(2, 1fr);
-  margin-top: 60px;
-}
-
-.compare-card {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow-soft);
-  display: grid;
-  gap: 22px;
-  padding: 30px clamp(26px, 3vw, 40px) 34px;
-}
-
-.compare-card-after {
-  background: var(--glass-strong);
-  border-color: var(--line-strong);
-}
-
-.compare-card header {
-  display: grid;
-  gap: 7px;
-}
-
-.compare-card header strong {
-  font-size: var(--text-xs);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.compare-card-after header strong {
-  color: var(--primary);
-}
-
-.compare-card header small {
-  color: var(--muted);
-  font-size: var(--text-2xs);
-  line-height: 1.75;
-}
-
-.compare-card > p {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 2;
-  margin: 0;
-}
-
-/* The reference side: standard properties off, runtime pass already blocked
-   by data-no-mojikumi. */
-.compare-card-before > p {
-  color: var(--muted);
-  text-autospace: no-autospace;
-  text-spacing-trim: space-all;
-}
-
-/*
- * The card in the right-hand column is a list of five rows and is as tall as
- * those rows: left to stretch, it grows to match whatever the prose beside it
- * happens to measure, and since that column gets narrower — and so taller —
- * as the screen widens, the card ends up holding open a hundred pixels of
- * nothing under its last row on a wide display.
- */
-.section-split {
-  align-items: start;
-  display: grid;
-  gap: clamp(50px, 9vw, 150px);
-  grid-template-columns: minmax(0, 0.88fr) minmax(420px, 1.12fr);
-}
-
-.package-list {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow-soft);
-  overflow: hidden;
-}
-
-.package-list > div {
-  align-items: baseline;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  gap: 18px;
-  grid-template-columns: minmax(150px, 0.62fr) 1fr;
-  padding: 19px 26px;
-}
-
-.package-list > div:last-child {
-  border-bottom: 0;
-}
-
-.package-list code {
-  color: var(--primary);
-  font-family: var(--font-code);
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-.package-description {
-  color: var(--muted);
-  font-size: var(--text-md);
-}
-
-.closing-panel {
-  background:
-    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.13), transparent 32%),
-    #681f30;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 36px;
-  box-shadow: 0 30px 90px rgba(73, 15, 29, 0.3);
-  color: #fff8f5;
-  margin-bottom: 76px;
-  /*
-   * Every other section inherits this inset from its own horizontal padding
-   * (.home-hero, .section-block, .page-shell all pad by the same amount),
-   * which is what lines up .principle-grid, .package-list and .hero-specimen
-   * with each other. This section has no such wrapper, so match it here —
-   * otherwise the panel silently stretches out to the header/footer band.
-   */
-  margin-inline: clamp(0px, 2vw, 30px);
-  overflow: hidden;
-  padding: clamp(50px, 8vw, 108px);
-  position: relative;
-}
-
-.closing-panel::after {
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  border-radius: 50%;
-  content: "";
-  height: 360px;
-  position: absolute;
-  right: -140px;
-  top: -170px;
-  width: 360px;
-}
-
-.closing-panel .eyebrow {
-  color: #e9c7a0;
-}
-
-.closing-panel > p:not(.eyebrow) {
-  color: rgba(255, 244, 241, 0.72);
-  max-width: 610px;
-}
-
+.site-footer a,
 .text-link {
-  align-items: center;
-  border-bottom: 1px solid currentColor;
-  display: inline-flex;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  gap: 16px;
-  letter-spacing: 0.04em;
-  margin-top: 28px;
-  padding-bottom: 8px;
   text-decoration: none;
-  transition: gap 320ms var(--ease-out);
+}
+.text-link {
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .text-link:hover {
-    gap: 22px;
-  }
-}
-
-.page-shell {
-  padding: clamp(82px, 10vw, 145px) clamp(0px, 2vw, 30px) 100px;
-}
-
-.page-shell-wide {
-  width: min(calc(100% - clamp(28px, 7.8vw, 112px)), 1520px);
-}
-
-.page-intro {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: clamp(58px, 7vw, 96px);
-  position: relative;
-}
-
-.page-intro::after {
-  background: var(--primary);
-  bottom: -1px;
-  content: "";
-  height: 2px;
-  left: 0;
-  position: absolute;
-  width: 84px;
+.site-footer a:hover,
+.text-link:hover {
+  text-decoration: underline;
 }
 
 .page-intro h1 {
-  font-size: var(--display-2);
-  max-width: 1080px;
+  font-size: 24px;
+  margin: 0;
+  line-height: 1.4;
 }
-
 .page-intro > p:last-child {
   color: var(--muted);
-  line-height: 2.05;
-  margin: 34px 0 0;
-  max-width: 720px;
+  margin: 8px 0 28px;
+}
+.eyebrow,
+.index-mark,
+.sample-index {
+  font-size: 13px;
+  color: var(--primary);
+  margin: 0;
 }
 
-.page-intro-compact {
-  padding-bottom: 48px;
+.page-intro .eyebrow,
+.section-heading .eyebrow,
+.section-number,
+.principle-grid .index-mark {
+  display: none;
 }
 
+main h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+main h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.section-block,
+.closing-panel,
+.next-step,
+.docs-content section {
+  margin-top: 40px;
+  scroll-margin-top: 32px;
+}
+
+.overview-top,
+.overview-links,
+.specimen-controls,
+.specimen label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.overview-top,
+.overview-links {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.overview-top {
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+.overview-top h1 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+}
+.overview-top .code-block {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  background: none;
+  margin: 0;
+  color: inherit;
+}
+
+.overview-top .code-block-bar,
+.overview-top .code-block pre {
+  padding: 0;
+}
+.overview-top .code-copy-label,
+.overview-top .code-language {
+  display: none;
+}
+.overview-top .code-copy {
+  padding: 8px;
+  color: var(--primary);
+}
+.overview-links {
+  margin-top: 10px;
+  gap: 6px;
+}
+
+.specimen {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.specimen-controls {
+  padding: 10px 20px;
+  flex-wrap: wrap;
+}
+.specimen button {
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0;
+}
+.specimen label {
+  margin-left: auto;
+  gap: 6px;
+  cursor: pointer;
+}
+.specimen input {
+  accent-color: var(--primary);
+  margin: 0;
+}
+/* Overlap the passages so the longest one reserves space at every width. */
+.passages {
+  display: grid;
+  align-items: center;
+}
+.passages p {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 6px 0;
+  font-size: clamp(16px, 4.4vw, 21px);
+  line-height: 1.8;
+  color: var(--ink);
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+  visibility: hidden;
+  opacity: 0;
+}
+.passages p[aria-hidden="false"] {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .passages p {
+    transform: translateY(-4px);
+    transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 0s 180ms;
+  }
+  .passages p[aria-hidden="false"] {
+    transform: none;
+    transition: opacity 340ms 180ms ease-out, transform 340ms 180ms ease-out;
+  }
+}
+.reading {
+  border-top: 1px solid var(--line);
+  padding: 16px 28px;
+}
+.specimen-controls strong,
+.reading[data-adjusted="true"] {
+  color: var(--primary);
+}
+.specimen label {
+  white-space: nowrap;
+}
+.reading mark {
+  color: inherit;
+  background: transparent;
+}
+.reading[data-adjusted="true"][data-highlight="true"] mark {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+[data-adjusted="true"] .number {
+  padding-inline: 0.125em;
+}
+[data-adjusted="true"] mark:not(.number) {
+  display: inline-block;
+  width: 0.5em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+[data-adjusted="true"] mark:not(.closing, .number) {
+  text-indent: -0.5em;
+}
+
+.specimen-player {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 4px 10px;
+  font: 12px var(--font-code);
+}
+.specimen-player button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+}
+.specimen-player button:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.specimen-track {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  margin-inline: 8px 12px;
+}
+.specimen-track span {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+.specimen-track [data-current="true"] {
+  background: var(--primary);
+}
+
+.principle-grid h3,
+.docs-content h3,
+.trouble-list dt {
+  font-size: 16px;
+  margin: 26px 0 6px;
+  font-weight: 700;
+}
+.principle-grid p {
+  margin: 0;
+  color: var(--muted);
+}
+.package-list > div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 10px;
+  font-size: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.package-list code {
+  color: var(--primary);
+}
+.package-description,
+.next-step > p {
+  color: var(--muted);
+}
+.docs-content li {
+  margin-block: 6px;
+}
+.start-choice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2px 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  text-decoration: none;
+}
+.start-choice h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.start-choice p {
+  grid-area: 2 / 2;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+.start-choice-more {
+  grid-area: 1 / 3;
+}
+.start-choice:hover {
+  color: var(--primary);
+}
 /*
  * The 404. Both locales are in the one 404.html the static export writes, and
  * the head script sets data-not-found-locale from the path before the body is
@@ -1312,7 +700,7 @@ main {
 }
 
 .not-found-intro h1 {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: var(--display-3);
   font-weight: 500;
   letter-spacing: -0.04em;
@@ -1335,12 +723,9 @@ main {
 
 /* A page number set in the margin, for a page that never carried one. */
 .not-found-nombre {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
   background: linear-gradient(145deg, var(--glass-strong), var(--glass-faint));
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow);
   display: grid;
   gap: 20px;
   grid-column: 2;
@@ -1372,7 +757,7 @@ main {
 
 .not-found-nombre strong {
   color: var(--primary);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: var(--display-2);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -1415,9 +800,7 @@ main {
 
 .not-found-contents a svg {
   color: var(--muted-soft);
-  transition:
-    transform 400ms var(--ease-out),
-    color 400ms var(--ease-out);
+  transition: transform 400ms var(--ease-out), color 400ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1433,129 +816,29 @@ main {
   }
 }
 
-.docs-layout {
-  display: grid;
-  gap: clamp(54px, 9vw, 140px);
-  grid-template-columns: 190px minmax(0, 800px);
-  padding: var(--article-band) 0;
-}
-
-.docs-index {
-  align-self: start;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 22px;
-  box-shadow: var(--surface-shadow-soft);
-  display: grid;
-  gap: 13px;
-  padding: 20px;
-  position: sticky;
-  top: 104px;
-}
-
-.docs-index p {
-  color: var(--primary);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 0 0 8px;
-}
-
-.docs-index a {
-  color: var(--muted);
-  font-size: var(--text-sm);
-  text-decoration: none;
-}
-
-.docs-index a:hover {
-  color: var(--primary);
-}
-
-.docs-content section {
-  border-bottom: 1px solid var(--line);
-  padding: 0 0 66px;
-  scroll-margin-top: 110px;
-}
-
-.docs-content section + section {
-  padding-top: 66px;
-}
-
-.docs-content h2,
-.benchmark-grid h2 {
-  font-family: var(--font-display);
-  font-size: var(--display-4);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  margin: 12px 0 22px;
-}
-
-.docs-content p,
-.docs-content li {
-  color: var(--muted);
-  font-size: var(--text-lg);
-  line-height: 2;
-}
-
-/*
- * The step headings inside a guide, and the symptoms in the troubleshooting
- * list, which sit at the same level. At display-5 they landed within a few
- * points of the display-4 section title above them and the two read as one
- * level, so they change voice instead of shrinking: the gothic face at body
- * scale, under a short accent rule. That rule is also where the accent belongs
- * — as a marker, rather than as the colour of a whole line of text.
- */
-.docs-content h3,
-.trouble-list dt {
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: var(--text-xl);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.docs-content h3::before,
-.trouble-list dt::before {
-  background: var(--primary);
-  content: "";
-  display: block;
-  height: 2px;
-  margin-bottom: 14px;
-  width: 20px;
-}
-
-.docs-content h3 {
-  margin: 48px 0 14px;
-}
-
-.docs-content h3 + p {
-  margin-top: 0;
-}
-
 /*
  * Reference tables are wider than the measure on a phone, so the table scrolls
  * inside its own box rather than pushing the article sideways.
  */
 .docs-table {
   border: 1px solid var(--line);
-  border-radius: 16px;
-  margin: 26px 0 0;
+  border-radius: 6px;
+  margin: 16px 0 0;
   overflow-x: auto;
 }
 
 .docs-table table {
   border-collapse: collapse;
   min-width: 100%;
-  width: max-content;
+  width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .docs-table th,
 .docs-table td {
   border-bottom: 1px solid var(--line);
   font-size: var(--text-sm);
-  padding: 13px 18px;
+  padding: 10px 12px;
   text-align: left;
   vertical-align: top;
 }
@@ -1621,59 +904,6 @@ main {
   margin: 0;
 }
 
-.start-choices {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(2, 1fr);
-  margin-top: 60px;
-}
-
-.start-choice {
-  align-content: start;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow-soft);
-  color: inherit;
-  display: grid;
-  gap: 18px 0;
-  padding: 30px clamp(26px, 3vw, 40px) 34px;
-  text-decoration: none;
-  transition:
-    border-color 400ms var(--ease-out),
-    box-shadow 400ms var(--ease-out),
-    transform 400ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .start-choice:hover {
-    border-color: var(--line-strong);
-    box-shadow: var(--surface-shadow);
-    transform: translateY(-2px);
-  }
-}
-
-.start-choice h3 {
-  font-family: var(--font-display);
-  font-size: var(--display-5);
-  font-weight: 500;
-  margin: 0;
-}
-
-.start-choice p {
-  color: var(--muted);
-  font-size: var(--text-md);
-  line-height: 1.95;
-  margin: -6px 0 0;
-}
-
-.start-choice-more {
-  color: var(--muted-soft);
-  display: inline-flex;
-}
-
 .start-pending {
   color: var(--muted-soft);
   font-size: var(--text-sm);
@@ -1688,13 +918,10 @@ main {
  * own horizontal scroll for long lines.
  */
 .code-block {
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--code-bg), #fff 3%), var(--code-bg));
-  border: 1px solid color-mix(in srgb, var(--primary), transparent 72%);
-  border-radius: 22px;
-  box-shadow: 0 18px 52px rgba(20, 9, 13, 0.2);
+  background: var(--code-bg);
+  border-radius: 9px;
   color: var(--code-ink);
-  margin: 28px 0 0;
+  margin: 16px 0;
   overflow: hidden;
 }
 
@@ -1729,9 +956,7 @@ main {
   gap: 6px;
   letter-spacing: 0.06em;
   padding: 6px 11px;
-  transition:
-    background 240ms var(--ease-out),
-    border-color 240ms var(--ease-out),
+  transition: background 240ms var(--ease-out), border-color 240ms var(--ease-out),
     color 240ms var(--ease-out);
 }
 
@@ -1800,7 +1025,7 @@ main {
   line-height: 1.9;
   margin: 0;
   overflow-x: auto;
-  padding: 24px 22px;
+  padding: 8px 16px 16px;
   tab-size: 2;
 }
 
@@ -1833,41 +1058,10 @@ main {
   font-style: italic;
 }
 
-/*
- * The card closes the page between two rules: the one under the last section
- * and the one the footer opens with. The space above it is the article's own
- * bottom padding; the space below it is the shell's, plus the margin the footer
- * already holds off by, so the shell only owes the remainder. Left alone those
- * came out 72 above and 140 below, which on a phone is most of a screen of
- * drift.
- */
-.page-shell:has(> .next-step) {
-  padding-bottom: calc(var(--article-band) - var(--footer-gap));
-}
-
-.next-step {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow);
-  padding: clamp(38px, 6vw, 72px);
-}
-
-.next-step > p {
-  color: var(--primary);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 0 0 14px;
-  text-transform: uppercase;
-}
-
 .playground-workspace {
   display: grid;
-  gap: clamp(28px, 4vw, 54px);
-  grid-template-columns: minmax(270px, 330px) 1fr;
+  gap: 24px;
+  grid-template-columns: 300px minmax(0, 1fr);
   padding: 36px 0 0;
 }
 
@@ -1876,16 +1070,13 @@ main {
   /* A grid item's automatic minimum would let the snippet's longest line set
      the column's width; the card must shrink and let the `pre` scroll. */
   min-width: 0;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
   background: var(--glass-strong);
   border: 1px solid var(--glass-border);
-  border-radius: 26px;
-  box-shadow: var(--surface-shadow);
+  border-radius: 12px;
   color: var(--ink);
   padding: 22px;
   position: sticky;
-  top: 104px;
+  top: 24px;
 }
 
 .controls-heading {
@@ -1899,7 +1090,7 @@ main {
 }
 
 .controls-heading strong {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: var(--text-lg);
   font-weight: 500;
 }
@@ -1935,7 +1126,7 @@ main {
   border: 1px solid var(--glass-border);
   border-radius: 13px;
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   line-height: 1.8;
   /* Roughly the eight rows the textarea used to show, but free to grow. */
   min-height: 15em;
@@ -1959,8 +1150,7 @@ main {
 .select-trigger:focus-visible,
 .select-option:focus-visible,
 .controls-heading button:focus-visible,
-.header-menu-trigger:focus-visible,
-.header-panel-nav a:focus-visible,
+.site-header :is(button, a, summary):focus-visible,
 .pill-toggle > button:focus-visible,
 .pill-toggle > a:focus-visible,
 .not-found-contents a:focus-visible {
@@ -2007,12 +1197,9 @@ main {
 }
 
 .select-options {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  box-shadow: var(--surface-shadow);
   display: grid;
   gap: 3px;
   inset: calc(100% + 6px) 0 auto;
@@ -2223,12 +1410,9 @@ main {
 
 .compat-status {
   align-items: start;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  box-shadow: var(--surface-shadow-soft);
+  border-radius: 12px;
   display: grid;
   gap: 16px;
   grid-template-columns: minmax(220px, 0.76fr) 1.24fr;
@@ -2268,12 +1452,9 @@ main {
 }
 
 .sample-card {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
-  box-shadow: var(--surface-shadow-soft);
+  border-radius: 12px;
   display: grid;
   gap: clamp(24px, 4vw, 54px);
   grid-template-columns: 112px 1fr;
@@ -2343,6 +1524,7 @@ main {
 }
 
 .sample-text p {
+  font-weight: 400;
   font-family: var(--sample-font, var(--font-display));
   line-height: 2;
   margin: 0 0 1em;
@@ -2368,34 +1550,12 @@ main {
   margin: 18px 2px 0;
 }
 
-.benchmark-status {
-  align-items: start;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow);
-  display: grid;
-  gap: clamp(32px, 7vw, 100px);
-  grid-template-columns: minmax(260px, 0.8fr) 1.2fr;
-  padding: clamp(30px, 5vw, 54px);
-}
-
-/*
- * Benchmarks is the one page whose every section is a card. Elsewhere a card
- * is separated from what follows by a band of transparent padding — the
- * section it sits in pads by 72px or more — but here the cards are the
- * sections, so their borders meet with nothing in between and the page reads
- * as one long panel divided by hairlines. Each one holds the next off itself.
- */
 .benchmark-status,
 .benchmark-results,
-.benchmark-grid,
+.benchmark-grid article,
 .method-note {
-  margin-top: var(--card-stack-gap);
+  margin-top: 36px;
 }
-
 .benchmark-status div {
   display: grid;
   gap: 9px;
@@ -2420,7 +1580,7 @@ main {
 }
 
 .benchmark-status strong {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: var(--text-3xl);
   font-weight: 500;
   line-height: 1.4;
@@ -2436,22 +1596,6 @@ main {
   color: var(--muted);
   line-height: 1.95;
   margin: 0;
-}
-
-.benchmark-grid {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: 1fr 1fr;
-}
-
-.benchmark-grid article {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow-soft);
-  padding: clamp(34px, 5vw, 66px);
 }
 
 .benchmark-grid dl {
@@ -2478,24 +1622,6 @@ main {
   margin: 0;
 }
 
-.benchmark-results {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow-soft);
-  padding: clamp(34px, 5vw, 66px);
-}
-
-.benchmark-results h2 {
-  font-family: var(--font-display);
-  font-size: var(--display-4);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  margin: 12px 0 0;
-}
-
 .benchmark-results h3 {
   font-size: var(--text-md);
   font-weight: 700;
@@ -2514,16 +1640,6 @@ main {
 .benchmark-results .docs-table td {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.method-note {
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  background: color-mix(in srgb, var(--primary-soft), var(--glass) 70%);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--surface-shadow);
-  padding: clamp(42px, 7vw, 86px);
 }
 
 .method-note p:last-child {
@@ -2549,14 +1665,6 @@ main {
   padding-top: 44px;
 }
 
-.legal-content h2 {
-  font-family: var(--font-display);
-  font-size: var(--display-6);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin: 10px 0 18px;
-}
-
 .legal-content p,
 .legal-content li {
   color: var(--muted);
@@ -2578,24 +1686,6 @@ main {
 }
 
 @media (max-width: 980px) {
-  .home-hero {
-    display: block;
-    min-height: 0;
-  }
-
-  .hero-specimen {
-    margin-top: 58px;
-    width: min(100%, 580px);
-  }
-
-  .principle-grid,
-  .compare-pair,
-  .benchmark-grid,
-  .start-choices {
-    grid-template-columns: 1fr;
-    row-gap: var(--card-stack-gap);
-  }
-
   /* The nombre stops being a margin and becomes a plate under the copy. */
   .not-found {
     grid-template-columns: minmax(0, 1fr);
@@ -2611,169 +1701,283 @@ main {
     grid-row: auto;
     width: min(100%, 320px);
   }
-
-  .principle-grid article {
-    min-height: 230px;
+}
+@media (max-width: 1200px) {
+  .site-shell:has(.page-shell-wide) {
+    --rail: 190px;
   }
-
-  .section-split {
+  .sample-card,
+  .compat-status {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
+}
 
+@media (max-width: 1040px) {
+  .site-shell {
+    --rail: 196px;
+  }
   .playground-workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-
   .playground-controls {
     position: static;
   }
 }
 
-@media (max-width: 760px) {
-  :root {
-    --header-inset: 10px;
+@media (max-width: 860px) {
+  .site-shell {
+    display: block;
+    padding: 18px 20px 44px;
+    max-width: calc(var(--measure) + 40px);
   }
 
   .site-header {
-    border-radius: 20px;
-    min-height: 58px;
-    padding: 8px 8px 8px 12px;
-  }
-
-  .brand {
-    font-size: var(--text-xl);
-    gap: 10px;
-  }
-
-  .brand-mark {
-    border-radius: 14px;
-    font-size: var(--text-3xl);
-    height: 38px;
-    width: 38px;
-  }
-
-  .header-nav {
-    display: none;
-  }
-
-  .header-menu-trigger {
-    height: 38px;
-    width: 38px;
-  }
-
-  .header-menu-mark {
-    display: none;
-  }
-
-  .header-menu-icon {
-    display: inline-flex;
+    width: 100%;
+    position: relative;
+    top: auto;
+    overflow: visible;
+    max-height: none;
+    margin-bottom: 32px;
   }
 
   .header-panel {
-    inset: calc(100% + 10px) 0 auto;
-    width: auto;
+    display: none;
+  }
+  .header-menu {
+    position: absolute;
+    top: -5px;
+    right: 0;
+    display: block;
+  }
+  .reading-bar,
+  .sheet-heading,
+  .mobile-sheet .settings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .reading-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 12;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 3px max(20px, (100vw - 600px) / 2) calc(3px + env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+  html:has(.reading-bar) {
+    scroll-padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+  .site-shell:has(.reading-bar) {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .header-menu button,
+  .reading-bar button,
+  .sheet-heading button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    color: inherit;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    min-height: 46px;
+    white-space: nowrap;
+  }
+  .reading-bar button:first-child {
+    color: var(--primary);
+    min-width: 0;
+    font-weight: 700;
+  }
+  .reading-bar svg {
+    flex: none;
+  }
+  .reading-bar small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
   }
 
-  .header-panel-nav {
+  html:has(.mobile-sheet[open]) {
+    overflow: hidden;
+  }
+  .mobile-sheet {
+    background: var(--bg);
+    border: none;
+    color: var(--ink);
+    padding: 0;
+    margin: 0 auto;
+    position: fixed;
+    inset: auto 0 0;
+    width: min(100%, 600px);
+    max-width: none;
+    max-height: none;
+    border-radius: 18px 18px 0 0;
+  }
+  .mobile-sheet::backdrop {
+    background: rgb(37 28 29 / 28%);
+  }
+  .sheet-inner {
+    padding: 0 20px env(safe-area-inset-bottom);
+    max-height: 88dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .sheet-heading {
+    border-bottom: 1px solid var(--line);
+    padding-block: 7px;
+    touch-action: none;
+  }
+  .sheet-heading h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  .sheet-heading small {
+    color: var(--muted);
+    font-size: 13px;
+    margin-left: 6px;
+    font-weight: 500;
+  }
+  .sheet-heading button {
+    width: 46px;
+    justify-content: center;
+    margin-right: -12px;
+  }
+  .sheet-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px 0 18px;
+  }
+  .mobile-sheet nav a,
+  .mobile-chapters summary {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding-inline: 6px;
+    gap: 14px;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  .mobile-sheet nav a[aria-current] {
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .mobile-sheet nav a[aria-current]::after {
+    content: "";
+    width: 6px;
+    height: 12px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin: 0 5px 4px auto;
+  }
+  .mobile-sheet nav a:active,
+  .mobile-chapters a[aria-current] {
+    background: color-mix(in srgb, var(--ink) 4%, var(--bg));
+  }
+  .mobile-chapters details + details {
+    border-top: 1px solid var(--line);
+  }
+  .mobile-chapters summary {
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-chapters summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-chapters summary::after {
+    content: "+";
+    font: 20px var(--font-code);
+    margin-left: auto;
+    color: var(--muted);
+  }
+  .mobile-chapters details[open] summary::after {
+    content: "−";
+  }
+  .mobile-chapters a small {
+    font: 12px var(--font-code);
+  }
+  .mobile-sheet .external-links {
     display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+    border-block: 1px solid var(--line);
+    padding-block: 8px;
+    margin-top: 10px;
+  }
+  .mobile-sheet .external-links a {
+    font-size: 14px;
+  }
+  .mobile-sheet .settings {
+    margin-top: 10px;
+  }
+  .mobile-sheet .settings :is(a, button) {
+    min-width: 44px;
+    line-height: 44px;
+    font-size: 14px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-sheet[open] {
+      animation: sheet-in 250ms var(--ease-out);
+    }
+    .mobile-sheet[open]::backdrop {
+      animation: dim 200ms ease-out;
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes dim {
+    from {
+      opacity: 0;
+    }
+  }
+  .overview-top {
+    margin-bottom: 18px;
     gap: 8px;
   }
-
-  .home-hero {
-    padding-block: 70px 84px;
+  .overview-top h1,
+  .overview-top .code-block pre {
+    font-size: 12px;
   }
-
-  :root {
-    --display-1: clamp(40px, 12.4vw, 68px);
+  .specimen-controls {
+    padding: 10px 12px;
+    gap: 10px;
+    font-size: 12px;
   }
-
-  :lang(en) {
-    --display-1: clamp(38px, 11vw, 62px);
+  .reading {
+    padding: 14px 16px;
   }
-
-  .principle-grid,
-  .compare-pair,
-  .start-choices {
-    margin-top: 42px;
-  }
-
+  .package-list > div,
   .guide-meta {
     grid-template-columns: 1fr;
   }
-
-  .package-list > div {
-    grid-template-columns: 1fr;
-    row-gap: 6px;
+  .overview-links .text-link {
+    font-size: 13px;
   }
-
-  .closing-panel {
-    border-radius: 28px;
-  }
-
-  .docs-layout {
-    display: block;
-    padding-top: 36px;
-  }
-
-  .docs-index {
-    display: none;
-  }
-
-  .compat-status {
-    grid-template-columns: 1fr;
-  }
-
-  .sample-card {
-    gap: 20px;
-    grid-template-columns: 1fr;
-  }
-
-  .benchmark-status {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-main {
-    gap: 40px;
-    grid-template-columns: 1fr;
-  }
-
-  .footer-links {
-    gap: 20px;
-  }
-
-  .footer-bottom {
-    margin-top: 34px;
-  }
-
-  .footer-credit {
-    margin-inline-start: 0;
-    width: 100%;
+  body {
+    font-size: 15px;
   }
 }
 
 @media (max-width: 460px) {
-  .legal-content {
-    padding-top: 44px;
-  }
-
-  .control-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-specimen {
-    grid-template-columns: 1fr;
-  }
-
-  :root {
-    --display-2: clamp(38px, 12vw, 54px);
-    --display-mark: 54px;
-  }
-
+  .control-grid,
   .benchmark-grid dl div {
     grid-template-columns: 1fr;
   }
+  .sample-card,
+  .playground-controls {
+    padding: 14px;
+  }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2781,27 +1985,6 @@ main {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-header,
-  .hero-specimen,
-  .principle-grid article,
-  .start-choice,
-  .compare-card,
-  .package-list,
-  .docs-index,
-  .next-step,
-  .playground-controls,
-  .compat-status,
-  .sample-card,
-  .benchmark-status,
-  .benchmark-grid article,
-  .method-note {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--bg);
   }
 }
 

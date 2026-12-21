@@ -33,16 +33,6 @@ export function DocsPage({
       </header>
 
       <div className="docs-layout">
-        <aside className="docs-index">
-          <p>{docs.indexLabel}</p>
-          {docs.sections.map((section) => (
-            <a key={section.id} href={`#${section.id}`}>
-              {section.navLabel}
-            </a>
-          ))}
-          <a href={`#${docs.policy.id}`}>{docs.policy.navLabel}</a>
-        </aside>
-
         <article className="docs-content">
           {docs.sections.map((section) => (
             <section id={section.id} key={section.id}>

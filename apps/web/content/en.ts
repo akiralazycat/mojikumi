@@ -10,7 +10,6 @@ export const en: Dictionary = {
     titleTemplate: "%s — Mojikumi",
     description:
       "The space around brackets and punctuation, the gap where Japanese meets Latin text. Mojikumi settles what browsers cannot yet, on top of standard CSS.",
-    ogAlt: "Mojikumi — Japanese typography, quietly set right"
   },
   nav: {
     label: "Main navigation",
@@ -20,6 +19,8 @@ export const en: Dictionary = {
     playground: "Playground",
     benchmarks: "Benchmarks",
     github: "GitHub",
+    contents: "Contents",
+    chapterCount: "{count} sections",
     menu: "Menu",
     close: "Close",
     settings: "Display settings"
@@ -47,15 +48,12 @@ export const en: Dictionary = {
     title: "Mojikumi — Japanese typography, quietly set right",
     description:
       "The space around brackets and punctuation, the gap where Japanese meets Latin text. Mojikumi settles what browsers cannot yet, on top of standard CSS.",
-    eyebrow: "Japanese typography compatibility layer",
-    headlineLead: "Japanese type,",
-    headlineAccent: "quietly set right",
-    lead: "The gaping space around brackets and punctuation, the cramped join where Japanese meets Latin text. Mojikumi settles what browsers cannot yet, building on standard CSS. Your readers will never notice the work, only that the page sits right.",
+    heading: "Japanese typography",
+    lead: "Mojikumi improves Japanese typography on the web. It adjusts spacing around punctuation and between Japanese and Latin text without changing the underlying text.",
     primaryAction: "Put it on your own site",
     secondaryAction: "Try it in the Playground",
-    specimenLabel: "TYPE SAMPLE / 01",
-    specimenText:
-      "『美しい本文』は、文字そのものだけでなく、文字と文字のあいだに宿ります。",
+    usage: "Usage",
+    cssGuide: "Read the CSS guide",
     principles: {
       eyebrow: "Principles",
       title: "Standards first, a gentle hand second",
@@ -90,16 +88,17 @@ export const en: Dictionary = {
       ]
     },
     compare: {
-      eyebrow: "Before / After",
-      title: "Half a character wide, and the page reads differently",
-      body: "The same passage, set once without punctuation adjustment and once with Mojikumi. Watch the half-character of space around the brackets and punctuation close up, the unevenness go out of the setting, and more of the text fit on each line.",
-      sampleText:
-        "『日本語組版処理の要件（JLREQ）』は、行末に置いた終わり括弧類や句読点について「その後ろを原則として二分アキとする」と定めたうえで、行の調整処理で詰めてベタ組にしてもよい、と述べています〈W3C技術ノート、2012年、3.1.9〉。約物が連続する箇所、たとえば「『引用』」や〈補足（注記）〉でアキを重ねないのも、同じ体裁上の判断です。",
-      beforeLabel: "Unadjusted",
-      beforeNote: "Adjacent brackets keep both halves of the space built into their glyphs.",
-      afterLabel: "Mojikumi",
-      afterNote: "Half a character of that space closes up, while a little breathing room opens between Japanese and Latin.",
-      link: "Try more in the Playground"
+      before: "Before",
+      punctuation: "Punctuation",
+      sunlight: "Sunlight through leaves",
+      lightYear: "Light-year",
+      rain: "A passage about rain",
+      cat: "Natsume Sōseki · I Am a Cat",
+      play: "Play",
+      pause: "Pause",
+      previous: "Previous passage",
+      next: "Next passage",
+      highlight: "Highlight"
     },
     closing: {
       eyebrow: "See the difference",
@@ -390,6 +389,7 @@ export const en: Dictionary = {
     sections: [
       {
         id: "script",
+        group: "Getting started",
         index: "01",
         title: "Use it from a script tag",
         navLabel: "Script tag",
@@ -446,6 +446,7 @@ const instance = mojikumi(".article", {
       },
       {
         id: "react",
+        group: "Frameworks",
         index: "04",
         title: "Use it with React",
         navLabel: "React",
@@ -541,6 +542,7 @@ export default {
       },
       {
         id: "presets",
+        group: "Typography settings",
         index: "09",
         title: "Choosing a preset",
         navLabel: "Presets",
@@ -602,6 +604,7 @@ export default {
       },
       {
         id: "api",
+        group: "API and maintenance",
         index: "12",
         title: "Driving it from code",
         navLabel: "API",

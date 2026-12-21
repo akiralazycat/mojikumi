@@ -20,6 +20,8 @@ export type DocsTable = {
 
 /* A reference section shows a snippet, a table, or a list — not all three. */
 export type DocsSection = {
+  /** Starts a new group in the mobile table of contents. */
+  group?: string;
   id: string;
   index: string;
   title: string;
@@ -81,7 +83,6 @@ export type Dictionary = {
     defaultTitle: string;
     titleTemplate: string;
     description: string;
-    ogAlt: string;
   };
   nav: {
     label: string;
@@ -91,6 +92,8 @@ export type Dictionary = {
     playground: string;
     benchmarks: string;
     github: string;
+    contents: string;
+    chapterCount: string;
     menu: string;
     close: string;
     settings: string;
@@ -114,14 +117,12 @@ export type Dictionary = {
   home: {
     title: string;
     description: string;
-    eyebrow: string;
-    headlineLead: string;
-    headlineAccent: string;
+    heading: string;
     lead: string;
     primaryAction: string;
     secondaryAction: string;
-    specimenLabel: string;
-    specimenText: string;
+    usage: string;
+    cssGuide: string;
     principles: {
       eyebrow: string;
       title: string;
@@ -141,15 +142,17 @@ export type Dictionary = {
       }[];
     };
     compare: {
-      eyebrow: string;
-      title: string;
-      body: string;
-      sampleText: string;
-      beforeLabel: string;
-      beforeNote: string;
-      afterLabel: string;
-      afterNote: string;
-      link: string;
+      before: string;
+      punctuation: string;
+      sunlight: string;
+      lightYear: string;
+      rain: string;
+      cat: string;
+      play: string;
+      pause: string;
+      previous: string;
+      next: string;
+      highlight: string;
     };
     closing: {
       eyebrow: string;
