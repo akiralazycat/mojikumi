@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary, type Locale } from "../content";
 
 export const siteUrl = "https://mojikumi.jp";
+export const socialImage = { url: "/og.png", width: 1200, height: 630, alt: "Mojikumi" };
 export const mathUrl = "https://math.mojikumi.jp";
 export const chemUrl = "https://chem.mojikumi.jp";
 export const repositoryUrl = "https://github.com/akiralazycat/mojikumi";
@@ -79,6 +80,7 @@ export function buildMetadata(locale: Locale, page: PageKey): Metadata {
       }
     },
     openGraph: {
+      images: [socialImage],
       locale: dictionary.ogLocale,
       url: localePath(locale, path),
       title: page === "home" ? dictionary.meta.defaultTitle : content.title,

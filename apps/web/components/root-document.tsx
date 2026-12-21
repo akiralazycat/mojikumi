@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { getDictionary, type Locale } from "../content";
-import { fontVariables } from "../lib/fonts";
-import { localePath, siteUrl } from "../lib/site";
+import "../lib/fonts";
+import { localePath, siteUrl, socialImage } from "../lib/site";
 import { PageTransition } from "./page-transition";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -15,7 +15,7 @@ try {
   const theme = saved === "light" || saved === "dark"
     ? saved
     : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  const color = theme === "dark" ? "#120d10" : "#f5f0ea";
+  const color = theme === "dark" ? "#120d10" : "#fdfaf6";
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
   document.documentElement.style.backgroundColor = color;
@@ -25,7 +25,7 @@ try {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f0ea" },
+    { media: "(prefers-color-scheme: light)", color: "#fdfaf6" },
     { media: "(prefers-color-scheme: dark)", color: "#120d10" }
   ]
 };
@@ -52,18 +52,11 @@ export function rootMetadata(locale: Locale): Metadata {
       locale: dictionary.ogLocale,
       siteName: "Mojikumi",
       type: "website",
-      images: [
-        {
-          url: "/og-enji.png",
-          width: 1200,
-          height: 630,
-          alt: dictionary.meta.ogAlt
-        }
-      ]
+      images: [socialImage]
     },
     twitter: {
       card: "summary_large_image",
-      images: ["/og-enji.png"]
+      images: [socialImage.url]
     }
   };
 }
@@ -84,7 +77,6 @@ export function RootDocument({
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={fontVariables}
       suppressHydrationWarning
     >
       <head>
@@ -93,7 +85,6 @@ export function RootDocument({
         <StructuredData locale={locale} />
       </head>
       <body>
-        <div className="ambient-wash" aria-hidden="true" />
         <SiteMojikumi locale={locale}>
           <SiteHeader dictionary={dictionary} locale={locale} />
           <PageTransition>{children}</PageTransition>

@@ -78,3 +78,11 @@ export function ChevronDownIcon(props: IconProps) {
     </Svg>
   );
 }
+
+export function ContentsIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M3 6h1M3 12h1M3 18h1M8 6h13M8 12h13M8 18h13" />
+    </Svg>
+  );
+}
