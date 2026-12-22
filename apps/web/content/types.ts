@@ -155,7 +155,6 @@ export type Dictionary = {
       highlight: string;
     };
     closing: {
-      eyebrow: string;
       title: string;
       body: string;
       link: string;

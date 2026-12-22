@@ -11,16 +11,16 @@ export function HomePage({ dictionary, locale }: { dictionary: Dictionary; local
     locale === "ja"
       ? {
           eyebrow: "Mojikumi Tools",
-          title: "表記を、使う場所へ。",
-          body: "文章だけでなく、数式と化学式も。Mojikumiの考え方を、それぞれの表記に合わせた入力ツールへ広げています。",
+          title: "他のツール",
+          body: "文章の組版だけでなく、数式や化学式を扱うための専用ツールも用意しています。",
           math: {
             title: "Mojikumi Math",
-            description: "数式を見たまま組み上げ、Readable・LaTeX・Markdown・MathMLへ。",
+            description: "数式を見たまま入力し、読みやすいテキスト（Readable）・LaTeX・Markdown・MathML形式で出力できます。",
             action: "Mathを開く"
           },
           chem: {
             title: "Mojikumi Chem",
-            description: "化学式と反応式を解析し、原子数と電荷を確認して文書・Web・AIへ。",
+            description: "化学式と反応式を解析し、原子数と電荷を確認したうえで、文書・Web・AI向けの形式で出力できます。",
             action: "Chemを開く"
           }
         }
@@ -141,7 +141,6 @@ export function HomePage({ dictionary, locale }: { dictionary: Dictionary; local
       </section>
 
       <section className="closing-panel">
-        <p className="eyebrow">{home.closing.eyebrow}</p>
         <h2>{home.closing.title}</h2>
         <p>{home.closing.body}</p>
         <Link className="text-link" href={pageHref(locale, "playground")}>
