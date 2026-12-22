@@ -101,7 +101,6 @@ export const en: Dictionary = {
       highlight: "Highlight"
     },
     closing: {
-      eyebrow: "See the difference",
       title: "The same passage, four ways",
       body: "Put no adjustment, YakuHanJP, standard CSS and Mojikumi side by side, then change the measure, the size and the typeface as you read. Paste in your own copy if you like.",
       link: "Open the Playground"
