@@ -10,7 +10,6 @@ export function HomePage({ dictionary, locale }: { dictionary: Dictionary; local
   const tools =
     locale === "ja"
       ? {
-          eyebrow: "Mojikumi Tools",
           title: "他のツール",
           body: "文章の組版だけでなく、数式や化学式を扱うための専用ツールも用意しています。",
           math: {
@@ -25,7 +24,6 @@ export function HomePage({ dictionary, locale }: { dictionary: Dictionary; local
           }
         }
       : {
-          eyebrow: "Mojikumi Tools",
           title: "Notation, ready for where it goes next.",
           body: "Mojikumi extends beyond prose into focused tools for mathematical and chemical notation.",
           math: {
@@ -82,13 +80,11 @@ export function HomePage({ dictionary, locale }: { dictionary: Dictionary; local
 
       <section className="section-block">
         <div className="section-heading">
-          <p className="eyebrow">{home.principles.eyebrow}</p>
           <h2>{home.principles.title}</h2>
         </div>
         <div className="principle-grid">
           {home.principles.items.map((item) => (
             <article key={item.index}>
-              <span className="index-mark">{item.index}</span>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </article>
@@ -98,7 +94,6 @@ export function HomePage({ dictionary, locale }: { dictionary: Dictionary; local
 
       <section className="section-block section-split">
         <div className="section-heading">
-          <p className="eyebrow">{home.surfaces.eyebrow}</p>
           <h2>{home.surfaces.title}</h2>
           <p>{home.surfaces.body}</p>
         </div>
@@ -114,7 +109,6 @@ export function HomePage({ dictionary, locale }: { dictionary: Dictionary; local
 
       <section className="section-block section-split" aria-labelledby="mojikumi-tools-title">
         <div className="section-heading">
-          <p className="eyebrow">{tools.eyebrow}</p>
           <h2 id="mojikumi-tools-title">{tools.title}</h2>
           <p>{tools.body}</p>
         </div>

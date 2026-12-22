@@ -33,9 +33,11 @@ async function writeToClipboard(text: string): Promise<boolean> {
   holder.setAttribute("readonly", "");
   holder.style.cssText = "position:fixed;top:0;left:0;opacity:0";
   document.body.append(holder);
+  const previous = document.activeElement;
   holder.select();
   const copied = document.execCommand?.("copy") ?? false;
   holder.remove();
+  if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
   return copied;
 }
 
@@ -113,7 +115,10 @@ export function CodeBlock({
           data-copied={copied ? "" : undefined}
           aria-label={labels.action}
         >
-          {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+          <span className="code-copy-icon" aria-hidden="true">
+            <CopyIcon size={15} />
+            <CheckIcon size={15} />
+          </span>
           <span
             className="code-copy-label"
             aria-hidden="true"
