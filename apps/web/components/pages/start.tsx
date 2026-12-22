@@ -17,7 +17,6 @@ export function StartPage({
   return (
     <main className="page-shell">
       <header className="page-intro">
-        <p className="eyebrow">{start.eyebrow}</p>
         <h1>{start.heading}</h1>
         <p>{start.lead}</p>
       </header>
@@ -29,7 +28,6 @@ export function StartPage({
        */}
       <section className="section-block start-choose">
         <div className="section-heading">
-          <p className="eyebrow">{start.choose.eyebrow}</p>
           <h2>{start.choose.title}</h2>
           <p>{start.choose.body}</p>
         </div>
@@ -55,7 +53,6 @@ export function StartPage({
           ))}
 
           <section id={start.trouble.id}>
-            <p className="section-number">{start.trouble.index}</p>
             <h2>{start.trouble.title}</h2>
             <p>{start.trouble.body}</p>
             <dl className="trouble-list">
@@ -71,7 +68,6 @@ export function StartPage({
       </div>
 
       <section className="next-step">
-        <p>{start.nextStep.label}</p>
         <h2>{start.nextStep.title}</h2>
         <Link className="text-link" href={pageHref(locale, "playground")}>
           {start.nextStep.link}

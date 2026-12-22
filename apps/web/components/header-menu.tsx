@@ -69,7 +69,6 @@ export function HeaderMenu({
   const chapter = chapters?.find((item) => item.id === active) ?? chapters?.[0];
 
   useEffect(() => {
-    setSheet(null);
     const sections = Array.from(
       document.querySelectorAll(".docs-content section[id]")
     ).reverse();

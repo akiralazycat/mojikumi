@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode, type Touch } from "react";
+import { usePathname } from "next/navigation";
 import { CloseIcon } from "./icons";
 
 export function MobileSheet({
@@ -14,9 +15,24 @@ export function MobileSheet({
   children: ReactNode;
   onClose: () => void;
 }) {
+  const pathname = usePathname();
+  const openedAt = useRef(pathname);
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useId();
   const swipe = useRef<Touch | null>(null);
+
+  // Keep the modal and its backdrop together until the exit transition ends.
+  function dismiss() {
+    const dialog = ref.current;
+    if (!dialog?.open || dialog.hasAttribute("data-closing")) return;
+    dialog.setAttribute("data-closing", "");
+    void Promise.allSettled(dialog.getAnimations().map((motion) => motion.finished))
+      .then(() => dialog.close());
+  }
+
+  useEffect(() => {
+    if (pathname !== openedAt.current) dismiss();
+  }, [pathname]);
 
   useEffect(() => {
     const dialog = ref.current!;
@@ -38,12 +54,16 @@ export function MobileSheet({
       ref={ref}
       className="mobile-sheet"
       aria-labelledby={heading}
+      onCancel={(event) => {
+        event.preventDefault();
+        dismiss();
+      }}
       onClose={(e) => {
         if (!e.currentTarget.open) onClose();
       }}
       onClick={(e) => {
         if (e.target === e.currentTarget || (e.target as Element).closest("a")) {
-          e.currentTarget.close();
+          dismiss();
         }
       }}
       onTouchStart={(e) => {
@@ -60,13 +80,13 @@ export function MobileSheet({
         swipe.current = null;
         if (!start || !end) return;
         const dy = end.clientY - start.clientY;
-        if (dy > 64 && dy > Math.abs(end.clientX - start.clientX)) e.currentTarget.close();
+        if (dy > 64 && dy > Math.abs(end.clientX - start.clientX)) dismiss();
       }}
     >
       <div className="sheet-inner">
         <div className="sheet-heading">
           <h2 id={heading}>{title}</h2>
-          <button type="button" aria-label={closeLabel} onClick={() => ref.current?.close()}>
+          <button type="button" aria-label={closeLabel} onClick={dismiss}>
             <CloseIcon size={20} />
           </button>
         </div>

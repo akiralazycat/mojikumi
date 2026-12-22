@@ -237,6 +237,11 @@ export type Dictionary = {
     /** Japanese in both locales: it is the specimen the tool exists to set. */
     sampleText: string;
     controls: {
+      edit: string;
+      details: string;
+      more: string;
+      less: string;
+      privacy: string;
       heading: string;
       reset: string;
       text: string;

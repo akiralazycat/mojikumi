@@ -24,7 +24,6 @@ export function NotFoundView({
   return (
     <div className="not-found" lang={locale}>
       <div className="not-found-intro">
-        <p className="eyebrow">{notFound.eyebrow}</p>
         <h1>
           {notFound.headlineLead}
           {/* Latin words need the space between them; Japanese ones do not. */}

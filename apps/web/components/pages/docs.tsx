@@ -27,7 +27,6 @@ export function DocsPage({
   return (
     <main className="page-shell">
       <header className="page-intro">
-        <p className="eyebrow">{docs.eyebrow}</p>
         <h1>{docs.heading}</h1>
         <p>{docs.lead}</p>
       </header>
@@ -36,7 +35,6 @@ export function DocsPage({
         <article className="docs-content">
           {docs.sections.map((section) => (
             <section id={section.id} key={section.id}>
-              <p className="section-number">{section.index}</p>
               <h2>{section.title}</h2>
               {section.body ? <p>{withVersion(section.body)}</p> : null}
               {section.code && section.language ? (
@@ -59,7 +57,6 @@ export function DocsPage({
           ))}
 
           <section id={docs.policy.id}>
-            <p className="section-number">{docs.policy.index}</p>
             <h2>{docs.policy.title}</h2>
             <ul>
               {docs.policy.items.map((item) => (
@@ -71,7 +68,6 @@ export function DocsPage({
       </div>
 
       <section className="next-step">
-        <p>{docs.nextStep.label}</p>
         <h2>{docs.nextStep.title}</h2>
         <Link className="text-link" href={pageHref(locale, "playground")}>
           {docs.nextStep.link}
