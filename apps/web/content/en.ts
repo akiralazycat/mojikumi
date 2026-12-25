@@ -10,7 +10,6 @@ export const en: Dictionary = {
     titleTemplate: "%s — Mojikumi",
     description:
       "The space around brackets and punctuation, the gap where Japanese meets Latin text. Mojikumi settles what browsers cannot yet, on top of standard CSS.",
-    ogAlt: "Mojikumi — Japanese typography, quietly set right"
   },
   nav: {
     label: "Main navigation",
@@ -20,6 +19,8 @@ export const en: Dictionary = {
     playground: "Playground",
     benchmarks: "Benchmarks",
     github: "GitHub",
+    contents: "Contents",
+    chapterCount: "{count} sections",
     menu: "Menu",
     close: "Close",
     settings: "Display settings"
@@ -47,15 +48,12 @@ export const en: Dictionary = {
     title: "Mojikumi — Japanese typography, quietly set right",
     description:
       "The space around brackets and punctuation, the gap where Japanese meets Latin text. Mojikumi settles what browsers cannot yet, on top of standard CSS.",
-    eyebrow: "Japanese typography compatibility layer",
-    headlineLead: "Japanese type,",
-    headlineAccent: "quietly set right",
-    lead: "The gaping space around brackets and punctuation, the cramped join where Japanese meets Latin text. Mojikumi settles what browsers cannot yet, building on standard CSS. Your readers will never notice the work, only that the page sits right.",
+    heading: "Japanese typography",
+    lead: "Mojikumi improves Japanese typography on the web. It adjusts spacing around punctuation and between Japanese and Latin text without changing the underlying text.",
     primaryAction: "Put it on your own site",
     secondaryAction: "Try it in the Playground",
-    specimenLabel: "TYPE SAMPLE / 01",
-    specimenText:
-      "『美しい本文』は、文字そのものだけでなく、文字と文字のあいだに宿ります。",
+    usage: "Usage",
+    cssGuide: "Read the CSS guide",
     principles: {
       eyebrow: "Principles",
       title: "Standards first, a gentle hand second",
@@ -90,19 +88,19 @@ export const en: Dictionary = {
       ]
     },
     compare: {
-      eyebrow: "Before / After",
-      title: "Half a character wide, and the page reads differently",
-      body: "The same passage, set once without punctuation adjustment and once with Mojikumi. Watch the half-character of space around the brackets and punctuation close up, the unevenness go out of the setting, and more of the text fit on each line.",
-      sampleText:
-        "『日本語組版処理の要件（JLREQ）』は、行末に置いた終わり括弧類や句読点について「その後ろを原則として二分アキとする」と定めたうえで、行の調整処理で詰めてベタ組にしてもよい、と述べています〈W3C技術ノート、2012年、3.1.9〉。約物が連続する箇所、たとえば「『引用』」や〈補足（注記）〉でアキを重ねないのも、同じ体裁上の判断です。",
-      beforeLabel: "Unadjusted",
-      beforeNote: "Adjacent brackets keep both halves of the space built into their glyphs.",
-      afterLabel: "Mojikumi",
-      afterNote: "Half a character of that space closes up, while a little breathing room opens between Japanese and Latin.",
-      link: "Try more in the Playground"
+      before: "Before",
+      punctuation: "Punctuation",
+      sunlight: "Sunlight through leaves",
+      lightYear: "Light-year",
+      rain: "A passage about rain",
+      cat: "Natsume Sōseki · I Am a Cat",
+      play: "Play",
+      pause: "Pause",
+      previous: "Previous passage",
+      next: "Next passage",
+      highlight: "Highlight"
     },
     closing: {
-      eyebrow: "See the difference",
       title: "The same passage, four ways",
       body: "Put no adjustment, YakuHanJP, standard CSS and Mojikumi side by side, then change the measure, the size and the typeface as you read. Paste in your own copy if you like.",
       link: "Open the Playground"
@@ -390,6 +388,7 @@ export const en: Dictionary = {
     sections: [
       {
         id: "script",
+        group: "Getting started",
         index: "01",
         title: "Use it from a script tag",
         navLabel: "Script tag",
@@ -446,6 +445,7 @@ const instance = mojikumi(".article", {
       },
       {
         id: "react",
+        group: "Frameworks",
         index: "04",
         title: "Use it with React",
         navLabel: "React",
@@ -541,6 +541,7 @@ export default {
       },
       {
         id: "presets",
+        group: "Typography settings",
         index: "09",
         title: "Choosing a preset",
         navLabel: "Presets",
@@ -602,6 +603,7 @@ export default {
       },
       {
         id: "api",
+        group: "API and maintenance",
         index: "12",
         title: "Driving it from code",
         navLabel: "API",
@@ -683,11 +685,16 @@ Mojikumi.stop();`,
       "Compare Japanese typesetting with no adjustment, YakuHanJP, standard CSS and Mojikumi",
     eyebrow: "Interactive comparison",
     heading: "Compare the same passage",
-    lead: "No adjustment, YakuHanJP, standard CSS and Mojikumi, all set from the same text. Change the size, the measure and the typeface to see exactly what moves and where. Whatever you type stays inside your browser.",
+    lead: "Compare punctuation and spacing in the same Japanese passage across four typesetting methods.",
     regionLabel: "Mojikumi comparison tool",
     sampleText:
       "『日本語組版処理の要件（JLREQ）』は、行頭に置く始め括弧類の扱いに、ひとつの正解を定めていません。「改行行頭の字下げは全角アキ、折返し行頭は天付きとする」。これがJIS X 4051の採用した方式で、岩波書店の組版もこれにならいます〈W3C技術ノート（2012年）、3.1.5〉。\n\nもうひとつの方式を採るのが、文芸書の版元（講談社、新潮社、文藝春秋、中央公論新社、筑摩書房）です。「改行行頭の字下げは二分アキ、折返し行頭は天付きとする」。会話の多い小説では「『またあした』」のように括弧が入れ子で重なる行が続き、行頭が下がりすぎるという判断からでした。\n\n和文と欧文のあいだにも決まりがあります。「欧字・アラビア数字の前後に配置される平仮名、片仮名又は漢字等との字間は、四分アキとする」（同3.2.6）。〈補足（注記）〉や『引用（「孫引き」を含む）』のように約物が三重に重なる箇所、そしてHTMLやCSS、2026年のような表記が混ざる箇所ほど、この差は効いてきます。",
     controls: {
+      edit: "Edit text",
+      details: "Details",
+      more: "Show full text",
+      less: "Show first paragraph",
+      privacy: "Whatever you type stays inside your browser.",
       heading: "Settings",
       reset: "Reset",
       text: "Text",

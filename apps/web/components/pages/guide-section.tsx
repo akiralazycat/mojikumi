@@ -77,7 +77,6 @@ export function GuideSection({
 
   return (
     <section id={guide.id}>
-      <p className="section-number">{guide.index}</p>
       <h2>{guide.title}</h2>
       <p>{guide.summary}</p>
 

@@ -3,9 +3,11 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
   type KeyboardEvent
 } from "react";
 import { detectNativeSupport } from "@mojikumi/dom";
@@ -25,7 +27,7 @@ type SupportState = {
   trimBoth: boolean;
   autospace: boolean;
 };
-type ControlOption<T extends string> = {
+type ControlOption<T extends string | number> = {
   value: T;
   label: string;
 };
@@ -36,110 +38,207 @@ const presetOptions: ControlOption<PresetName>[] = [
   { value: "book", label: "Book" }
 ];
 
-function Paragraphs({ text }: { text: string }) {
-  return text.split(/\n{2,}/u).map((paragraph, index) => (
-    <p key={`${index}-${paragraph}`}>{paragraph}</p>
-  ));
+const sizeRange = { min: 14, max: 32 };
+const widthRange = { min: 14, max: 42 };
+
+function measurements({ min, max }: typeof sizeRange, unit: string) {
+  return Array.from({ length: max - min + 1 }, (_, index) => ({
+    value: min + index,
+    label: `${min + index} ${unit}`
+  }));
 }
 
-function SelectControl<T extends string>({
+function Sample({
+  className = "",
+  title,
+  note,
+  text,
+  controls,
+  children
+}: {
+  className?: string;
+  title: string;
+  note: string;
+  text: string;
+  controls: Dictionary["playground"]["controls"];
+  children: (paragraphs: ReactNode) => ReactNode;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const paragraphs = text.split(/\n{2,}/u);
+  const visible = expanded ? paragraphs : paragraphs.slice(0, 1);
+  return (
+    <article className={`sample-card ${className}`}>
+      <h2>{title}</h2>
+      <small>{note}</small>
+      {children(
+        visible.map((paragraph, index) => (
+          <p key={`${index}-${paragraph}`}>{paragraph}</p>
+        ))
+      )}
+      {paragraphs.length > 1 && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? controls.less : controls.more}
+          <ChevronDownIcon size={14} />
+        </button>
+      )}
+    </article>
+  );
+}
+
+function SelectControl<T extends string | number>({
   label,
   value,
   options,
-  onChange
+  onChange,
+  compact = false
 }: {
   label: string;
   value: T;
   options: readonly ControlOption<T>[];
   onChange: (value: T) => void;
+  compact?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<number | null>(null);
+  const open = active !== null;
   const labelId = useId();
   const listId = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const selectedIndex = Math.max(
-    0,
-    options.findIndex((option) => option.value === value)
-  );
-  const selected = options[selectedIndex];
-  if (!selected) throw new Error("SelectControl requires at least one option.");
+  const root = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const selected = options.findIndex((option) => option.value === value);
 
   useEffect(() => {
-    const close = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, []);
-
-  const selectOffset = (offset: number) => {
-    const index = Math.min(
-      options.length - 1,
-      Math.max(0, selectedIndex + offset)
-    );
-    const option = options[index];
-    if (option) onChange(option.value);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      selectOffset(event.key === "ArrowDown" ? 1 : -1);
-      setOpen(true);
-    } else if (event.key === "Home" || event.key === "End") {
-      event.preventDefault();
-      const option = options[event.key === "Home" ? 0 : options.length - 1];
-      if (option) onChange(option.value);
-    } else if (event.key === "Escape") {
-      setOpen(false);
+    if (!open) return;
+    function outside(event: PointerEvent) {
+      if (!root.current?.contains(event.target as Node)) setActive(null);
     }
-  };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+
+  useLayoutEffect(() => {
+    const menu = list.current;
+    const field = root.current;
+    if (!open || !menu || !field) return;
+    const position = () => {
+      const trigger = field.getBoundingClientRect();
+      const below = window.innerHeight - trigger.bottom;
+      const above = compact && below < 260 && trigger.top > below;
+      menu.toggleAttribute("data-above", above);
+      const room = (above ? trigger.top : below) - 16;
+      menu.style.setProperty("--menu-room", `${Math.max(80, room)}px`);
+    };
+    position();
+    // Leave room on both sides of the current value when opening a long list.
+    const current = menu.children[selected];
+    if (current instanceof HTMLElement) {
+      menu.scrollTop = current.offsetTop - 2 * current.offsetHeight - 4;
+    }
+    window.addEventListener("resize", position);
+    return () => window.removeEventListener("resize", position);
+  }, [open, compact, selected]);
+
+  useLayoutEffect(() => {
+    const menu = list.current;
+    if (!menu || active === null) return;
+    const item = menu.children[active];
+    if (!(item instanceof HTMLElement)) return;
+    // Only scroll the options, never move the page or the settings panel.
+    const top = item.offsetTop;
+    const bottom = top + item.offsetHeight;
+    if (top < menu.scrollTop) menu.scrollTop = top - 4;
+    if (bottom > menu.scrollTop + menu.clientHeight) {
+      menu.scrollTop = bottom - menu.clientHeight + 4;
+    }
+  }, [active]);
+
+  function commit(index: number) {
+    const next = options[index];
+    if (next && next.value !== value) onChange(next.value);
+    setActive(null);
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    const last = options.length - 1;
+    switch (event.key) {
+      case "ArrowDown":
+        setActive(active === null ? selected : Math.min(last, active + 1));
+        break;
+      case "ArrowUp":
+        setActive(active === null ? selected : Math.max(0, active - 1));
+        break;
+      case "Home":
+        setActive(0);
+        break;
+      case "End":
+        setActive(last);
+        break;
+      case "Enter":
+      case " ":
+        if (active === null) setActive(selected);
+        else commit(active);
+        break;
+      case "Escape":
+        setActive(null);
+        break;
+      case "Tab":
+        if (active !== null) commit(active);
+        return;
+      default:
+        return;
+    }
+    event.preventDefault();
+  }
 
   return (
-    <div className="control-field custom-select" ref={rootRef}>
-      <span id={labelId}>{label}</span>
+    <div className="control-field custom-select" ref={root}>
+      <span id={labelId} className={compact ? "visually-hidden" : undefined}>
+        {label}
+      </span>
       <button
         type="button"
+        role="combobox"
         className="select-trigger"
-        aria-labelledby={`${labelId} ${listId}-value`}
-        aria-haspopup="listbox"
+        aria-labelledby={labelId}
         aria-expanded={open}
         aria-controls={listId}
-        onClick={() => setOpen((current) => !current)}
+        aria-activedescendant={open ? `${listId}-${active}` : undefined}
+        onClick={() => setActive(open ? null : selected)}
+        onBlur={() => setActive(null)}
         onKeyDown={handleKeyDown}
       >
-        <span id={`${listId}-value`}>{selected.label}</span>
+        {options[selected]?.label}
         <span className="select-chevron" aria-hidden="true">
-          <ChevronDownIcon size={16} />
+          <ChevronDownIcon size={14} />
         </span>
       </button>
-      {open ? (
-        <div
-          className="select-options"
-          id={listId}
-          role="listbox"
-          aria-labelledby={labelId}
-        >
-          {options.map((option) => (
-            <button
-              type="button"
-              role="option"
-              aria-selected={option.value === value}
-              className="select-option"
-              key={option.value}
-              onClick={() => {
-                onChange(option.value);
-                setOpen(false);
-              }}
-            >
-              <span>{option.label}</span>
-              <span className="select-option-mark" aria-hidden="true">
-                {option.value === value ? <CheckIcon size={14} /> : null}
-              </span>
-            </button>
-          ))}
-        </div>
-      ) : null}
+      <div
+        ref={list}
+        className="select-options"
+        id={listId}
+        role="listbox"
+        aria-labelledby={labelId}
+        inert={!open}
+        onMouseDown={(event) => event.preventDefault()}
+      >
+        {options.map((option, index) => (
+          <div
+            key={option.value}
+            id={`${listId}-${index}`}
+            role="option"
+            aria-selected={index === selected}
+            data-active={index === active ? "" : undefined}
+            className="select-option"
+            onClick={() => commit(index)}
+          >
+            {option.label}
+            {index === selected && <CheckIcon size={14} />}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -197,7 +296,11 @@ function RangeControl({
   return (
     <label className="control-field">
       <span>
-        {label} <output aria-label={`${label} ${value}`}>{value}{unit}</output>
+        {label}{" "}
+        <output aria-label={`${label} ${value}`}>
+          {value}
+          {unit}
+        </output>
       </span>
       <span
         className="range-control"
@@ -264,6 +367,10 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
    */
   const [overrides, setOverrides] = useState<Overrides>({});
   const [support, setSupport] = useState<SupportState | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [details, setDetails] = useState(false);
+  const editorId = useId();
+  const panelId = useId();
   const editorLabelId = useId();
 
   const defaults = PRESETS[preset];
@@ -279,7 +386,9 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
     setOverrides((current) => {
       const next = { ...current, [key]: value };
       /* Back at the preset's own answer is the same as never having said. */
-      if (value === (key === "indent" ? Boolean(defaults.indent) : defaults[key])) {
+      if (
+        value === (key === "indent" ? Boolean(defaults.indent) : defaults[key])
+      ) {
         delete next[key];
       }
       return next;
@@ -333,8 +442,7 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
     };
   }, [font]);
 
-  const baseFont =
-    font === "serif" ? "var(--font-display)" : "var(--font-ui)";
+  const baseFont = font === "serif" ? "var(--font-display)" : "var(--font-ui)";
   // YakuHanJP only carries punctuation, so the running text comes from whatever
   // sits behind it. Noto Sans JP is the face the subset was cut from, which is
   // also how YakuHanJP is normally deployed.
@@ -375,7 +483,9 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
   const missing = support
     ? [
         !support.trim && status.missing.punctuation,
-        defaults.lineStartTrim && !support.trimStart && status.missing.lineStart,
+        defaults.lineStartTrim &&
+          !support.trimStart &&
+          status.missing.lineStart,
         defaults.lineEndTrim &&
           justify &&
           !support.trimBoth &&
@@ -402,14 +512,56 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
       className="playground-workspace"
       aria-label={dictionary.playground.regionLabel}
     >
-      <aside className="playground-controls">
-        <div className="controls-heading">
-          <strong>{controls.heading}</strong>
-          <button type="button" onClick={reset}>
-            {controls.reset}
-          </button>
+      <div className="playground-toolbar">
+        <button
+          type="button"
+          aria-expanded={editing}
+          aria-controls={editorId}
+          onClick={() => setEditing(!editing)}
+        >
+          {controls.edit}
+        </button>
+        <div className="quick-settings">
+          <SelectControl
+            compact
+            label={controls.preset}
+            value={preset}
+            options={presetOptions}
+            onChange={choosePreset}
+          />
+          <SelectControl
+            compact
+            label={controls.font}
+            value={font}
+            options={fontOptions}
+            onChange={setFont}
+          />
+          <SelectControl
+            compact
+            label={controls.size}
+            value={size}
+            options={measurements(sizeRange, controls.sizeUnit)}
+            onChange={setSize}
+          />
+          <SelectControl
+            compact
+            label={controls.width}
+            value={width}
+            options={measurements(widthRange, controls.widthUnit)}
+            onChange={setWidth}
+          />
         </div>
-
+        <button
+          type="button"
+          aria-controls={panelId}
+          aria-expanded={details}
+          onClick={() => setDetails(!details)}
+        >
+          {controls.details}
+          <ChevronDownIcon size={14} />
+        </button>
+      </div>
+      <div id={editorId} hidden={!editing} className="playground-editor">
         <TextEditor
           label={controls.text}
           labelId={editorLabelId}
@@ -417,6 +569,21 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
           preset={preset}
           onChange={setText}
         />
+
+        <small>{controls.privacy}</small>
+      </div>
+      <aside
+        id={panelId}
+        hidden={!details}
+        className="playground-controls"
+        aria-label={controls.heading}
+      >
+        <div className="controls-heading">
+          <strong>{controls.heading}</strong>
+          <button type="button" onClick={reset}>
+            {controls.reset}
+          </button>
+        </div>
 
         <div className="control-grid">
           <SelectControl
@@ -446,8 +613,7 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
             label={controls.size}
             value={size}
             unit={controls.sizeUnit}
-            min={14}
-            max={32}
+            {...sizeRange}
             onChange={setSize}
           />
 
@@ -455,8 +621,7 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
             label={controls.width}
             value={width}
             unit={controls.widthUnit}
-            min={14}
-            max={42}
+            {...widthRange}
             onChange={setWidth}
           />
         </div>
@@ -494,8 +659,8 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
       </aside>
 
       <section className="comparison" aria-live="polite">
-        <div className="compat-status">
-          <div>
+        <details className="compat-status">
+          <summary>
             <span
               className={`compat-status-dot ${
                 usingFallback ? "is-fallback" : "is-native"
@@ -506,81 +671,89 @@ export function Playground({ dictionary }: { dictionary: Dictionary }) {
               {precision === "full"
                 ? status.fallbackDemo
                 : missing.length > 0
-                  ? `${status.supplementing}${missing.join(status.missingSeparator)}`
-                  : status.native}
+                ? `${status.supplementing}${missing.join(
+                    status.missingSeparator
+                  )}`
+                : status.native}
             </strong>
-          </div>
+            <ChevronDownIcon size={14} />
+          </summary>
           <p>{status.note}</p>
-        </div>
+        </details>
 
-        <article className="sample-card sample-card-before">
-          <header>
-            <span className="sample-index">01</span>
-            <strong>{samples.before.title}</strong>
-            <small>{samples.before.note}</small>
-          </header>
-          <div className="sample-text" lang="ja" style={sampleStyle}>
-            <Paragraphs text={text} />
-          </div>
-        </article>
+        <Sample
+          className="sample-card-before"
+          title={samples.before.title}
+          note={samples.before.note}
+          text={text}
+          controls={controls}
+        >
+          {(paragraphs) => (
+            <div className="sample-text" lang="ja" style={sampleStyle}>
+              {paragraphs}
+            </div>
+          )}
+        </Sample>
 
-        <article className="sample-card sample-card-yakuhan">
-          <header>
-            <span className="sample-index">02</span>
-            <strong>{samples.yakuhan.title}</strong>
-            <small>{samples.yakuhan.note}</small>
-          </header>
-          <div className="sample-text" lang="ja" style={yakuhanStyle}>
-            <Paragraphs text={text} />
-          </div>
-        </article>
+        <Sample
+          className="sample-card-yakuhan"
+          title={samples.yakuhan.title}
+          note={samples.yakuhan.note}
+          text={text}
+          controls={controls}
+        >
+          {(paragraphs) => (
+            <div className="sample-text" lang="ja" style={yakuhanStyle}>
+              {paragraphs}
+            </div>
+          )}
+        </Sample>
 
-        <article className="sample-card">
-          <header>
-            <span className="sample-index">03</span>
-            <strong>{samples.native.title}</strong>
-            <small>{samples.native.note}</small>
-          </header>
-          <div
-            className="sample-text mjk mjk-minimal"
-            lang="ja"
-            style={sampleStyle}
-          >
-            <Paragraphs text={text} />
-          </div>
-        </article>
+        <Sample
+          title={samples.native.title}
+          note={samples.native.note}
+          text={text}
+          controls={controls}
+        >
+          {(paragraphs) => (
+            <div
+              className="sample-text mjk mjk-minimal"
+              lang="ja"
+              style={sampleStyle}
+            >
+              {paragraphs}
+            </div>
+          )}
+        </Sample>
 
-        <article className="sample-card sample-card-active">
-          <header>
-            <span className="sample-index">04</span>
-            <strong>{samples.mojikumi.title}</strong>
-            <small>
-              {usingFallback
-                ? samples.mojikumi.noteFallback
-                : samples.mojikumi.noteNative}
-            </small>
-          </header>
-          {/*
-           * Observation stays on. React replaces these paragraphs whenever the
-           * text changes, which throws away the generated markup, and the
-           * measure slider moves the line breaks without touching the DOM at
-           * all. The mutation and resize observers are what pick both up.
-           */}
-          <Mojikumi
-            key={font}
-            as="div"
-            className="sample-text"
-            lang="ja"
-            preset={preset}
-            precision={precision}
-            debug={debug}
-            justify={justify}
-            indent={indent}
-            style={mojikumiStyle}
-          >
-            <Paragraphs text={text} />
-          </Mojikumi>
-        </article>
+        <Sample
+          className="sample-card-active"
+          title={samples.mojikumi.title}
+          note={
+            usingFallback
+              ? samples.mojikumi.noteFallback
+              : samples.mojikumi.noteNative
+          }
+          text={text}
+          controls={controls}
+        >
+          {(paragraphs) => (
+            <Mojikumi
+              key={font}
+              as="div"
+              className="sample-text"
+              lang="ja"
+              preset={preset}
+              precision={precision}
+              debug={debug}
+              justify={justify}
+              indent={indent}
+              style={mojikumiStyle}
+            >
+              {paragraphs}
+            </Mojikumi>
+          )}
+        </Sample>
 
         <p className="comparison-credit">{dictionary.playground.credit}</p>
       </section>

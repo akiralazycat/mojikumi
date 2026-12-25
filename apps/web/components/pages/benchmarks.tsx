@@ -16,16 +16,12 @@ export function BenchmarksPage({
   return (
     <main className="page-shell">
       <header className="page-intro">
-        <p className="eyebrow">{benchmarks.eyebrow}</p>
         <h1>{benchmarks.heading}</h1>
         <p>{benchmarks.lead}</p>
       </header>
 
       <section className="benchmark-status">
-        <div>
-          <span>{benchmarks.status.label}</span>
-          <strong>{benchmarks.status.title}</strong>
-        </div>
+        <h2>{benchmarks.status.title}</h2>
         <div className="benchmark-status-body">
           <p>{benchmarks.status.body}</p>
           <Link className="text-link" href={pageHref(locale, "playground")}>
@@ -36,7 +32,6 @@ export function BenchmarksPage({
       </section>
 
       <section className="benchmark-results">
-        <p className="eyebrow">{benchmarks.results.eyebrow}</p>
         <h2>{benchmarks.results.title}</h2>
         {benchmarks.results.tables.map((entry) => (
           <div key={entry.caption}>
@@ -50,7 +45,6 @@ export function BenchmarksPage({
       <section className="benchmark-grid">
         {[benchmarks.metrics, benchmarks.matrix].map((group) => (
           <article key={group.eyebrow}>
-            <p className="eyebrow">{group.eyebrow}</p>
             <h2>{group.title}</h2>
             <dl>
               {group.items.map((item) => (
@@ -65,7 +59,6 @@ export function BenchmarksPage({
       </section>
 
       <section className="method-note">
-        <p className="eyebrow">{benchmarks.method.label}</p>
         <h2>{benchmarks.method.title}</h2>
         <p>{benchmarks.method.body}</p>
       </section>

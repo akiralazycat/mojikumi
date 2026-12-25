@@ -6,11 +6,10 @@ export const ja: Dictionary = {
   localeShort: "JA",
   ogLocale: "ja_JP",
   meta: {
-    defaultTitle: "Mojikumi — Webの日本語を端正にする",
+    defaultTitle: "Mojikumi — Webの日本語を読みやすく整える",
     titleTemplate: "%s — Mojikumi",
     description:
-      "ブラウザの実装だけでは揃いきらない日本語の字組みを、標準CSSを土台に整えるライブラリです。括弧まわりの空白や和欧文間の間隔を、本文の文字列を書き換えずに調整します。",
-    ogAlt: "Mojikumi — Webの日本語を端正にする"
+      "ブラウザの標準機能だけでは整いにくい日本語の組版を、標準CSSをもとにして調整するライブラリです。本文の文字列を書き換えずに、括弧や句読点の余白と、和文と欧文の間隔を整えます。",
   },
   nav: {
     label: "メインナビゲーション",
@@ -20,6 +19,8 @@ export const ja: Dictionary = {
     playground: "Playground",
     benchmarks: "Benchmarks",
     github: "GitHub",
+    contents: "目次",
+    chapterCount: "{count}章",
     menu: "メニュー",
     close: "閉じる",
     settings: "表示設定"
@@ -44,67 +45,64 @@ export const ja: Dictionary = {
     enTitle: "Read in English"
   },
   home: {
-    title: "Mojikumi — Webの日本語を端正にする",
+    title: "Mojikumi — Webの日本語を読みやすく整える",
     description:
-      "ブラウザの実装だけでは揃いきらない日本語の字組みを、標準CSSを土台に整えるライブラリです。括弧まわりの空白や和欧文間の間隔を、本文の文字列を書き換えずに調整します。",
-    eyebrow: "Japanese typography compatibility layer",
-    headlineLead: "Webの日本語を",
-    headlineAccent: "端正にする",
-    lead: "日本語の本文をWebに載せると、括弧の前後が間延びし、和文と欧文の境目が窮屈になります。Mojikumiは、ブラウザの実装だけでは揃いきらないこの差を標準CSSの上で補い、本文の字面を整えます。文字列そのものは書き換えないため、コピーした文章も読み上げの内容も元のままです。",
+      "ブラウザの標準機能だけでは整いにくい日本語の組版を、標準CSSをもとにして調整するライブラリです。本文の文字列を書き換えずに、括弧や句読点の余白と、和文と欧文の間隔を整えます。",
+    heading: "日本語組版",
+    lead: "Mojikumiは、Webの日本語を読みやすく整えるライブラリです。本文の文字列を書き換えずに、括弧や句読点の余白と、和文と欧文の間隔を調整します。",
     primaryAction: "自分のサイトへ入れる",
     secondaryAction: "Playgroundで試す",
-    specimenLabel: "TYPE SAMPLE / 01",
-    specimenText:
-      "『美しい本文』は、文字そのものだけでなく、文字と文字のあいだに宿ります。",
+    usage: "使い方",
+    cssGuide: "CSSの使い方を読む",
     principles: {
       eyebrow: "Principles",
-      title: "標準実装を活かし、足りない分だけを補う",
+      title: "コンセプト",
       items: [
         {
           index: "01",
           title: "CSS first",
-          body: "text-spacing-trimとtext-autospaceに対応したブラウザでは、その実装をそのまま使います。追加のスクリプトは読み込まれず、実行もされません。"
+          body: "間隔調整の標準CSS（text-spacing-trim、text-autospace）に対応したブラウザでは、ブラウザ自身の処理をそのまま使います。CSSだけを使う構成なら追加のスクリプトは不要で、DOM層を使う場合も対応済みの処理はスキップされます。"
         },
         {
           index: "02",
           title: "Small fallback",
-          body: "標準実装で届かない処理だけを、あとから補います。本文の文字列そのものには手を加えないため、読者がコピーした文章も、スクリーンリーダーが読み上げる内容も元のまま保たれます。"
+          body: "標準CSSが対応していない処理だけをDOM層で補います。本文の文字列は書き換えないため、コピーした文章も、スクリーンリーダーが読み上げる内容も元のまま保たれます。"
         },
         {
           index: "03",
           title: "Framework ready",
-          body: "素のHTML、React、Markdownのいずれでも、同じ字組み方針をそのまま持ち込めます。環境ごとに設定を書き分ける必要はありません。"
+          body: "通常のHTML、React、Markdownのいずれでも、同じ設定で組版を整えられます。環境ごとに設定を書き分ける必要はありません。"
         }
       ]
     },
     surfaces: {
       eyebrow: "One policy, several surfaces",
-      title: "使う場所に合わせて、必要な層だけを選ぶ",
-      body: "導入はCSSを一行読み込むところから始められます。DOM層やReact、Markdown / MDXとの連携は、必要になった時点で追加すれば十分です。どの段階に進んでも、プロジェクトの構成を組み替える必要はありません。",
+      title: "パッケージ",
+      body: "最初はCSSを1行追加するだけで始められます。ブラウザ差を補うDOM処理や、React、Markdown / MDXとの連携は、必要になったときに追加できます。あとからDOM処理やReact連携を追加しても、既存のHTMLやクラス名を変える必要はありません。",
       packages: [
-        { name: "mojikumi", description: "既定の構成をまとめた統合API" },
+        { name: "mojikumi", description: "CSSとDOM処理をまとめた標準パッケージ" },
         { name: "@mojikumi/css", description: "標準CSS中心のプリセット" },
-        { name: "@mojikumi/dom", description: "ブラウザ差を補うDOM層" },
+        { name: "@mojikumi/dom", description: "ブラウザ差を補うDOM処理" },
         { name: "@mojikumi/react", description: "ComponentとHook" },
         { name: "@mojikumi/rehype", description: "Markdown / MDX連携" }
       ]
     },
     compare: {
-      eyebrow: "Before / After",
-      title: "半字ぶんの差が、読み心地を変える",
-      body: "同じ文章を、約物調整なしの状態とMojikumiを適用した状態で並べています。括弧の前後や句読点のあとに空いていた半字ぶんの空白が詰まり、字面のムラが消えて一行に入る字数が増えます。",
-      sampleText:
-        "『日本語組版処理の要件（JLREQ）』は、行末に置いた終わり括弧類や句読点について「その後ろを原則として二分アキとする」と定めたうえで、行の調整処理で詰めてベタ組にしてもよい、と述べています〈W3C技術ノート、2012年、3.1.9〉。約物が連続する箇所、たとえば「『引用』」や〈補足（注記）〉でアキを重ねないのも、同じ体裁上の判断です。",
-      beforeLabel: "約物調整なし",
-      beforeNote: "括弧が隣り合う箇所に、半字ぶんの空白がふたつ分そのまま残った状態です。",
-      afterLabel: "Mojikumi",
-      afterNote: "その重なりを半字ぶん詰め、和文と欧文のあいだには逆に間隔を挿入します。",
-      link: "Playgroundでもっと試す"
+      before: "適用前",
+      punctuation: "約物の解説",
+      sunlight: "木漏れ日",
+      lightYear: "光年",
+      rain: "雨の随筆",
+      cat: "夏目漱石『吾輩は猫である』",
+      play: "自動再生",
+      pause: "一時停止",
+      previous: "前の例文",
+      next: "次の例文",
+      highlight: "差分を表示"
     },
     closing: {
-      eyebrow: "See the difference",
-      title: "同じ文章で違いを確かめる",
-      body: "約物調整なし、YakuHanJP、標準CSS、Mojikumiの4つを並べ、行幅や文字サイズ、書体を切り替えながら見比べられます。入力欄にご自身の原稿を貼り付けて試すこともできます。",
+      title: "違いを確かめる",
+      body: "括弧や句読点の調整なし、YakuHanJP（約物調整フォント）、標準CSS、Mojikumiの4つを並べ、行幅や文字サイズ、書体を切り替えながら見比べられます。入力欄に自分の文章を貼り付けて試すこともできます。",
       link: "Playgroundを開く"
     }
   },
@@ -113,21 +111,21 @@ export const ja: Dictionary = {
     description: "Mojikumiを自分のサイトへ入れる手順",
     eyebrow: "Getting started",
     heading: "コードを1つ貼れば始められる",
-    lead: "ビルド設定は要りません。管理画面からコードを貼れるサイトなら、5分ほどで本文の字組みが変わります。合わなければ、貼ったコードを消すだけで元どおりです。",
+    lead: "ビルド設定は要りません。管理画面からコードを貼れるサイトなら、5分ほどで本文の組版が変わります。合わなければ、貼ったコードを消すだけで元どおりです。",
     indexLabel: "このページ",
     choose: {
       eyebrow: "Choose",
-      title: "コードはどこに貼れますか",
-      body: "貼り付け先によって、開く画面と確認の仕方が変わります。使っているサービスを選んでください。一覧になければ、いちばん近いものを選べば同じことができます。",
+      title: "貼り付け先",
+      body: "貼り付け先によって、開く画面と確認の仕方が変わります。使っているサービスを選んでください。一覧になければ、「一覧にないサービス」の手順を使ってください。",
       pending:
-        "各サービスの手順は、標準的なテーマの構成をもとに書いています。テーマを変更している場合は、本文を囲むクラス名が異なることがあります。「範囲を変える」の手順で自分のサイトの名前を確かめてください。WixやSTUDIOのように、カスタムコードから本文へ届くかどうかを確認できていないサービスは、まだ載せていません。"
+        "各サービスの手順は、標準的なテーマの構成をもとに書いています。テーマを変更している場合は、本文を囲むクラス名が異なることがあります。「範囲を変える」の手順で、自分のサイトで本文を囲むクラス名を確かめてください。"
     },
     style: {
       label: "体裁を選ぶ",
       notes: {
-        minimal: "標準CSSで届く範囲だけを整えます。既存のデザインを動かしません。",
+        minimal: "標準CSSが対応する範囲だけを整えます。既存のレイアウトやデザインは変わりません。",
         article: "両端揃えにして行末まで揃えます。日本語の本文はこれが自然です。",
-        book: "articleに段落の字下げとぶら下げを加えた、書籍の体裁です。"
+        book: "articleに段落の字下げと句読点のぶら下げを加えた、書籍の体裁です。"
       }
     },
     steps: {
@@ -148,7 +146,7 @@ export const ja: Dictionary = {
         navLabel: "HTMLを編集できる",
         title: "HTMLを直接編集できるサイト",
         summary:
-          "テンプレートのファイルを触れる場合です。自作のサイト、静的サイトジェネレーター、テーマを編集できるCMSが当てはまります。",
+          "テンプレートのファイルを編集できる場合です。自作のサイト、静的サイトジェネレーター、テーマを編集できるCMSが当てはまります。",
         time: "5分",
         access: "テンプレートファイルを編集できること",
         open: "すべてのページで読み込まれるHTMLを開きます。多くの場合は、headタグを含む共通のテンプレートです。静的サイトなら各HTMLファイル、テーマがあるならヘッダー用のテンプレートが該当します。",
@@ -158,7 +156,7 @@ export const ja: Dictionary = {
   data-style="article"
 ></script>`,
         verify: "記事のページを開き、括弧や句読点が続いている箇所を見てください。『「引用」』のような並びが詰まっていれば効いています。分かりにくいときは、ブラウザの検証ツールで本文の要素にmjkというクラスが付いているかを確かめられます。",
-        scope: "何も指定しなければ、本文らしい要素を上から順に探します。適用先が決まっているなら、data-targetにその要素のセレクターを書きます。ナビゲーションやフッターまで変わってしまうときも、これで狭められます。",
+        scope: "何も指定しなければ、本文らしい要素を上から順に探します。適用先が決まっているなら、data-targetにその要素のセレクターを書きます。ナビゲーションやフッターまで変わってしまうときも、data-targetで範囲を絞れます。",
         scopeCode: `<script
   src="https://cdn.mojikumi.jp/v1/mojikumi.min.js"
   data-target=".post-body"
@@ -166,7 +164,7 @@ export const ja: Dictionary = {
 ></script>`,
         revert: "貼った数行を消せば元に戻ります。Mojikumiが足すのは表示のための要素とクラスだけで、本文そのものは書き換えていません。保存されている記事のデータには何も残りません。",
         trouble: [
-          "bodyの終わりに貼ると、CSSが届く前に本文が一度描画され、狭い画面では行が一度ずれます。headの中に置けば、これは起きません。",
+          "bodyの終わりに貼ると、CSSが読み込まれる前に本文が描画されるため、狭い画面では行の折り返しがずれることがあります。headの中に置けば、これは起きません。",
           "記事以外のページでも読み込まれますが、対象は本文の要素だけなので、ページごとに読み込みを分ける必要はありません。"
         ]
       },
@@ -197,7 +195,7 @@ export const ja: Dictionary = {
         trouble: [
           "ブロックエディターの編集画面には適用されません。仕上がりは公開後のページで確認してください。",
           "キャッシュ系のプラグインを使っている場合、貼った直後は反映されないことがあります。キャッシュを削除してから見てください。",
-          "投稿ページでは変わるのに投稿一覧やアーカイブでは変わらないときは、data-targetがそれらのページの要素に届いていません。抜粋のクラス名を足してください。"
+          "投稿ページでは変わるのに投稿一覧やアーカイブでは変わらないときは、data-targetがそれらのページの要素に一致していません。抜粋のクラス名を足してください。"
         ]
       },
       {
@@ -209,7 +207,7 @@ export const ja: Dictionary = {
           "テーマのコードを編集し、全ページ共通のヘッダーへ追加します。ブログ記事にも商品説明にも効きます。",
         time: "5分",
         access: "テーマを編集できる管理者権限",
-        open: "管理画面のオンラインストアからテーマを開き、「コードを編集」を選びます。layoutフォルダーのtheme.liquidを開き、headタグの終わりの直前へ貼り付けて保存します。",
+        open: "管理画面のオンラインストアからテーマを開き、「コードを編集」を選びます。layoutフォルダーのtheme.liquidを開き、</head>の直前へ貼り付けて保存します。",
         language: "HTML",
         code: `<script
   src="https://cdn.mojikumi.jp/v1/mojikumi.min.js"
@@ -275,7 +273,7 @@ export const ja: Dictionary = {
   data-style="article"
 ></script>`,
         verify: "公開されているページで確認します。編集モードでは編集用の要素が重なるため、通常の表示で見てください。",
-        scope: "テキストブロックの中身はsqs-html-contentというクラスに入ります。ブログ記事だけに絞りたい場合は、記事ページで本文を検証してクラス名を確かめてください。",
+        scope: "テキストブロックの中身は、sqs-html-contentというクラスが付いた要素に入ります。ブログ記事だけに絞りたい場合は、記事ページで本文を検証してクラス名を確かめてください。",
         scopeCode: `<script
   src="https://cdn.mojikumi.jp/v1/mojikumi.min.js"
   data-target=".blog-item-content"
@@ -338,7 +336,7 @@ export const ja: Dictionary = {
   data-target=".article-body"
   data-style="article"
 ></script>`,
-        revert: "カスタムコード欄から消して保存すれば元に戻ります。記事の内容には手を入れていないため、あとから別の方法へ移ることもできます。",
+        revert: "カスタムコード欄から消して保存すれば元に戻ります。保存されている記事のデータは書き換えていないため、npmパッケージやCSS単体の導入に切り替えるときも記事を修正する必要はありません。",
         trouble: [
           "編集画面の表示まで変わる場合、そのサービスは編集画面にも同じコードを読み込んでいます。data-targetを本文の要素だけに絞ってください。",
           "保存しても反映されないときは、サービス側のキャッシュが残っている可能性があります。時間をおくか、キャッシュの削除を試してください。"
@@ -365,12 +363,12 @@ export const ja: Dictionary = {
         {
           term: "編集画面の表示が乱れる",
           description:
-            "管理バーやブロックエディターの中では動かないようにしていますが、独自の作りだと届かないことがあります。data-targetを本文の要素だけに絞ると確実です。"
+            "管理バーやブロックエディターの中では動かないようにしていますが、独自のエディターでは除外できないことがあります。data-targetを本文の要素だけに絞ると確実です。"
         },
         {
           term: "表示が遅くなった気がする",
           description:
-            "読み込むファイルは1つで、圧縮後6KB弱です。標準の機能で足りるブラウザでは、そもそも本文へ手を入れません。気になる場合はdata-precisionにnativeを指定すると、ブラウザの実装だけを使います。"
+            "読み込むファイルは1つで、圧縮後6KB弱です。標準の機能で足りるブラウザでは、DOM処理を行いません。気になる場合はdata-precisionにnativeを指定すると、ブラウザの実装だけを使います。"
         }
       ]
     },
@@ -384,14 +382,15 @@ export const ja: Dictionary = {
     title: "Docs",
     description: "Mojikumiの導入手順とパッケージ構成",
     eyebrow: "Documentation",
-    heading: "段階的に導入する",
-    lead: "導入は、スクリプトを1つ読み込むか、CSSプリセットを読み込むところから始まります。標準CSSだけでは揃わない環境には、DOMフォールバックを追加してください。ReactでもMarkdown / MDXでも手順は変わらず、本文の文字列に手を加えないという方針も共通です。",
+    heading: "導入ガイド",
+    lead: "最初は、スクリプトを1つ読み込むか、CSSプリセットを読み込むだけで始められます。標準CSSだけでは対応できない環境には、DOMフォールバックを追加してください。ReactでもMarkdown / MDXでも基本の手順は同じで、本文の文字列を書き換えない点も共通です。",
     indexLabel: "このページ",
     sections: [
       {
         id: "script",
+        group: "基本の導入",
         index: "01",
-        title: "スクリプトタグで使う",
+        title: "スクリプトタグ",
         navLabel: "スクリプトタグ",
         language: "HTML",
         body: "ビルド設定を持たないサイトでは、スクリプトを1つ読み込むだけで動作します。CSSはバンドルに含まれているため、読み込むファイルは1つです。設定はタグの属性で渡し、読み込み後に追加された記事も自動的に対象になります。",
@@ -419,23 +418,23 @@ export const ja: Dictionary = {
       {
         id: "css",
         index: "02",
-        title: "CSSだけで使う",
+        title: "CSS",
         navLabel: "CSS",
         language: "TSX",
-        body: "CSSプリセットを読み込み、本文の要素にクラスを付けます。標準CSSに対応したブラウザなら、これだけで約物まわりの空白が詰まります。ビルド設定の変更もJavaScriptの追加も不要です。プリセットはminimal、article、bookの3つで、印刷の体裁にどこまで寄せるかが違います。",
+        body: "CSSプリセットを読み込み、本文の要素にクラスを付けます。標準CSSに対応したブラウザなら、これだけで約物まわりの余白が詰まります。ビルド設定の変更もJavaScriptの追加も不要です。プリセットはminimal、article、bookの3種類です。",
         code: `import "mojikumi/css";
 
 <article lang="ja" className="mjk mjk-book">
-  <p>『Webの日本語』を端正にする</p>
+  <p>『Webの日本語』を読みやすく整える</p>
 </article>`
       },
       {
         id: "dom",
         index: "03",
-        title: "DOMフォールバックを追加する",
+        title: "DOMフォールバック",
         navLabel: "DOM",
         language: "TypeScript",
-        body: "標準CSSが未実装のブラウザでも同じ表示を得たい場合は、DOM層を追加します。約物が連続する箇所や、行頭・行末に置かれた括弧など、CSSだけでは揃わない位置を実行時に計測して補正する層です。precisionをautoに設定しておけば、対応済みのブラウザでは処理そのものが実行されません。",
+        body: "標準CSSが未実装のブラウザでも同じ表示を得たい場合は、DOM層を追加します。約物が連続する箇所や、行頭・行末に置かれた括弧など、CSSだけでは整わない位置を実行時に計測して補正します。precisionをautoに設定しておけば、対応済みのブラウザではDOM補正は実行されません。",
         code: `import "mojikumi/css";
 import { mojikumi } from "mojikumi";
 
@@ -446,11 +445,12 @@ const instance = mojikumi(".article", {
       },
       {
         id: "react",
+        group: "フレームワーク",
         index: "04",
-        title: "Reactで使う",
+        title: "React",
         navLabel: "React",
         language: "TSX",
-        body: "サーバーでは通常のHTMLを出力し、ブラウザに届いた時点で不足分だけを補います。要素を囲むComponentと、既存の要素に適用するHookのどちらでも利用できるため、現在のレイアウトを組み替える必要はありません。",
+        body: "サーバーでは通常のHTMLを出力し、ブラウザで表示されたあと不足分だけを補います。要素を囲むComponentと、既存の要素に適用するHookのどちらでも利用できるため、既存のHTMLやレイアウトを変える必要はありません。",
         code: `import { Mojikumi } from "@mojikumi/react";
 
 export function Article({ children }) {
@@ -464,7 +464,7 @@ export function Article({ children }) {
       {
         id: "astro",
         index: "05",
-        title: "Astroで使う",
+        title: "Astro",
         navLabel: "Astro",
         language: "Astro",
         body: "Astroが出力するのは静的なHTMLなので、コンポーネントのscriptタグから呼び出します。フロントマターでCSSを読み込み、クライアント側のscriptでDOM層を適用します。ページ遷移でDOMが差し替わる構成では、astro:page-loadでもう一度呼んでください。",
@@ -482,7 +482,7 @@ import "mojikumi/css";
       {
         id: "vue",
         index: "06",
-        title: "Vue / Nuxtで使う",
+        title: "Vue / Nuxt",
         navLabel: "Vue / Nuxt",
         language: "Vue",
         body: "onMountedはブラウザでしか実行されないため、Nuxtのサーバーレンダリングでも本文はそのまま出力されます。コンポーネントが破棄されるときにdestroyを呼び、生成した要素を残さないようにします。",
@@ -507,10 +507,10 @@ onBeforeUnmount(() => instance?.destroy());
       {
         id: "svelte",
         index: "07",
-        title: "SvelteKitで使う",
+        title: "SvelteKit",
         navLabel: "SvelteKit",
         language: "Svelte",
-        body: "$effectはブラウザでのみ実行されるため、サーバーレンダリングの結果には手が入りません。返した関数が後片付けになるので、コンポーネントが消えるときにdestroyが呼ばれます。",
+        body: "$effectはブラウザでのみ実行されるため、サーバーレンダリングの結果は変更されません。返した関数がクリーンアップとして実行されるため、コンポーネントが消えるときにdestroyが呼ばれます。",
         code: `<script>
   import { createMojikumi } from "mojikumi";
 
@@ -527,10 +527,10 @@ onBeforeUnmount(() => instance?.destroy());
       {
         id: "mdx",
         index: "08",
-        title: "Markdown / MDXで使う",
+        title: "Markdown / MDX",
         navLabel: "Markdown / MDX",
         language: "TypeScript",
-        body: "rehypeプラグインとして組み込むと、記事本文にプリセットが適用されます。原稿のMarkdownは変更する必要がなく、書き手が字組みを意識することもありません。コードブロックと数式は処理の対象から除外されるため、記号の並びが崩れることはありません。",
+        body: "rehypeプラグインとして組み込むと、記事本文にプリセットが適用されます。原稿のMarkdownは変更する必要がなく、書き手が組版を意識することもありません。コードブロックと数式は処理の対象から除外されるため、記号の並びが崩れることはありません。",
         code: `import rehypeMojikumi from "@mojikumi/rehype";
 
 export default {
@@ -541,10 +541,11 @@ export default {
       },
       {
         id: "presets",
+        group: "組版の設定",
         index: "09",
-        title: "プリセットを選ぶ",
-        navLabel: "プリセット",
-        body: "プリセットは、印刷の体裁にどこまで寄せるかの3段階です。minimalは標準CSSで届く範囲の妥協で、行末を揃えません。articleは両端揃えにして行末まで揃える、Mojikumiが本来やろうとしていることです。bookはそれに段落の字下げとぶら下げを足した書籍の体裁です。既定はminimalで、迷う場合はarticleを選んでください。行末を揃えるには両端揃えが要り、両端揃えにはブラウザがtext-spacing-trim: trim-bothを実装するまでDOM補完が要ります。何も指定しなかったページをその負担に署名させない、というのが既定を控えめにしておく理由です。旧名のweb、editorial、nativeもそのまま書けます。",
+        title: "設定/体裁",
+        navLabel: "設定/体裁",
+        body: "約物・両端揃え・字下げなどの組み合わせとして、minimal、article、bookの3種類からプリセットを選べます。minimalは標準CSSが対応する範囲だけを整え、行末は揃えません。articleは両端揃えで行末まで揃える標準的な記事向けの設定です。bookはarticleに段落の字下げと句読点のぶら下げを加えた書籍向けの体裁です。両端揃えで行末まで揃えるには、ブラウザがtext-spacing-trim: trim-bothに対応するまでDOM補完が必要になるため、未指定のページには軽いminimalを既定にしています。",
         table: {
           head: ["調整", "minimal", "article", "book"],
           rows: [
@@ -560,10 +561,10 @@ export default {
       },
       {
         id: "modifiers",
-        index: "09",
-        title: "字下げと両端揃えを選ぶ",
+        index: "10",
+        title: "字下げと両端揃え",
         navLabel: "修飾子",
-        body: "段落の字下げと両端揃えは、日本語組版の正誤ではなく、そのページをどう設計するかの判断です。プリセットに固定せず、indentとjustifyで上書きできます。書き落とせばプリセットの判断がそのまま使われるので、bookの体裁のまま字下げだけをやめる、といった指定ができます。justifyをfalseにすると行末の調整も止まります。両端揃えでなければ効かない調整だからです。",
+        body: "段落の字下げと両端揃えは、日本語組版の正誤ではなく、そのページの設計に合わせて決める項目です。プリセットに固定せず、indentとjustifyで上書きできます。省略すればプリセットの既定値がそのまま使われるため、bookの体裁のまま字下げだけをやめる、といった指定ができます。justifyをfalseにすると、両端揃えが前提となる行末の調整も止まります。",
         language: "HTML",
         code: `<script
   src="https://cdn.mojikumi.jp/v1/mojikumi.min.js"
@@ -573,7 +574,7 @@ export default {
       },
       {
         id: "precision",
-        index: "10",
+        index: "11",
         title: "ブラウザの実装との切り替え",
         navLabel: "precision",
         body: "precisionは、標準CSSとDOM補完のどちらをどこまで使うかの指定です。既定のautoでは、ブラウザが実際に約物を詰めているかを実測してから判断します。構文としては対応していても表示が変わらない実装があるため、対応表ではなく実測で切り替えています。",
@@ -588,8 +589,8 @@ export default {
       },
       {
         id: "scope",
-        index: "11",
-        title: "適用範囲を変える",
+        index: "12",
+        title: "適用範囲",
         navLabel: "適用範囲",
         language: "HTML",
         body: "コード、フォーム、編集中の領域、SVG、MathMLは、指定がなくても対象から外れます。任意の範囲を外したい場合は、その要素にdata-no-mojikumiを付けます。まとめて外すなら、excludeやdata-excludeにセレクターを渡します。",
@@ -602,8 +603,9 @@ export default {
       },
       {
         id: "api",
-        index: "12",
-        title: "プログラムから操作する",
+        group: "APIと運用",
+        index: "13",
+        title: "API",
         navLabel: "API",
         language: "JavaScript",
         body: "スクリプトタグで読み込むと、グローバルのMojikumiから操作できます。data-autoをfalseにしておけば、開始のタイミングも自分で決められます。npmから使う場合は、同じ処理をmojikumiパッケージのmojikumi関数が担当します。",
@@ -621,11 +623,11 @@ Mojikumi.stop();`,
       },
       {
         id: "version",
-        index: "13",
-        title: "バージョンを固定する",
+        index: "14",
+        title: "バージョン固定",
         navLabel: "バージョン固定",
         language: "HTML",
-        body: "/v1/は修正が出るたびに中身が入れ替わります。貼り直さずに改善を受け取れる代わりに、こちらの変更がそのまま届きます。変更のタイミングを自分で決めたい場合は、バージョンを含むURLを指定してください。こちらのファイルは書き換えられないため、1年間キャッシュされます。",
+        body: "/v1/は修正が出るたびに中身が入れ替わります。貼り直さずに改善を受け取れる代わりに、更新内容が自動で反映されます。変更のタイミングを自分で決めたい場合は、バージョンを含むURLを指定してください。バージョン固定のファイルは内容が変わらないため、1年間キャッシュされます。",
         code: `<script
   src="https://cdn.mojikumi.jp/{version}/mojikumi.min.js"
   data-target=".entry-content"
@@ -639,8 +641,8 @@ Mojikumi.stop();`,
       },
       {
         id: "self-host",
-        index: "14",
-        title: "自分のサーバーへ置く",
+        index: "15",
+        title: "自己ホスト",
         navLabel: "自己ホスト",
         language: "HTML",
         body: "CDNを使わない場合は、npmパッケージに含まれる同じファイルを自分のサーバーへ置けます。node_modules/mojikumi/dist/mojikumi.browser.jsを公開ディレクトリへコピーし、srcをそのパスに変えるだけです。動作は変わりません。",
@@ -648,9 +650,9 @@ Mojikumi.stop();`,
       },
       {
         id: "uninstall",
-        index: "15",
-        title: "元に戻す",
-        navLabel: "元に戻す",
+        index: "16",
+        title: "アンインストール",
+        navLabel: "アンインストール",
         body: "スクリプトタグを消す、あるいはstop()を呼ぶと、その場で元の状態に戻ります。Mojikumiは本文の文字列を書き換えないため、取り外したあとに痕跡は残りません。",
         list: [
           "生成した要素とクラスを取り除き、変更した属性を元の値へ戻します",
@@ -661,32 +663,37 @@ Mojikumi.stop();`,
     ],
     policy: {
       id: "policy",
-      index: "16",
+      index: "17",
       title: "設計方針",
       navLabel: "設計方針",
       items: [
         "まず標準CSSで動作し、ブラウザが対応していればそれだけで完結します",
         "本文の文字列は書き換えないため、コピーした文章も読み上げの内容も元のまま保たれます",
-        "ブラウザの対応が進むほど、読み込まれるコードは自然に減っていきます",
+        "ブラウザの対応が進むほど、実行されるDOM補完処理は自然に減っていきます",
         "約物メトリクスを備えていない書体では、詰めを適用しません"
       ]
     },
     nextStep: {
       label: "次のステップ",
-      title: "実際の文章で見比べる",
+      title: "比較デモ",
       link: "Playgroundへ"
     }
   },
   playground: {
     title: "Playground",
-    description: "約物調整なし、YakuHanJP、標準CSS、Mojikumiの4つで日本語の字組みを比較します",
+    description: "約物調整なし、YakuHanJP、標準CSS、Mojikumiの4つで日本語の組版を比較します",
     eyebrow: "Interactive comparison",
-    heading: "同じ文章で字組みを比べる",
-    lead: "約物調整なし、YakuHanJP、標準CSS、Mojikumiの4つを、同じ文章で並べて表示します。文字サイズ、行幅、書体を切り替えながら、どこがどう変わるのかを比較できます。入力欄の文章はブラウザ内でのみ処理され、外部へ送信されることはありません。",
+    heading: "組版比較",
+    lead: "同じ文章を4つの方法で組み、括弧や句読点の余白、和欧文間の違いを比較できます。",
     regionLabel: "Mojikumi比較ツール",
     sampleText:
       "『日本語組版処理の要件（JLREQ）』は、行頭に置く始め括弧類の扱いに、ひとつの正解を定めていません。「改行行頭の字下げは全角アキ、折返し行頭は天付きとする」。これがJIS X 4051の採用した方式で、岩波書店の組版もこれにならいます〈W3C技術ノート（2012年）、3.1.5〉。\n\nもうひとつの方式を採るのが、文芸書の版元（講談社、新潮社、文藝春秋、中央公論新社、筑摩書房）です。「改行行頭の字下げは二分アキ、折返し行頭は天付きとする」。会話の多い小説では「『またあした』」のように括弧が入れ子で重なる行が続き、行頭が下がりすぎるという判断からでした。\n\n和文と欧文のあいだにも決まりがあります。「欧字・アラビア数字の前後に配置される平仮名、片仮名又は漢字等との字間は、四分アキとする」（同3.2.6）。〈補足（注記）〉や『引用（「孫引き」を含む）』のように約物が三重に重なる箇所、そしてHTMLやCSS、2026年のような表記が混ざる箇所ほど、この差は効いてきます。",
     controls: {
+      edit: "文章を編集",
+      details: "詳細",
+      more: "全文を表示",
+      less: "冒頭のみ表示",
+      privacy: "入力した文章はブラウザ内でのみ処理され、外部には送信されません。",
       heading: "組版設定",
       reset: "初期値に戻す",
       text: "テキスト",
@@ -704,19 +711,19 @@ Mojikumi.stop();`,
       justify: "両端揃えにする",
       indent: "段落の先頭を字下げする",
       presetNotes: {
-        minimal: "標準CSSで届く範囲だけを整えます。行末は揃えません。",
+        minimal: "標準CSSが対応する範囲だけを整えます。両端揃えは使わないため、既存の表示への影響が最小限です。",
         article: "両端揃えにして行末まで揃えます。日本語の本文はこれが自然です。",
-        book: "articleに段落の字下げとぶら下げを加えた、書籍の体裁です。"
+        book: "articleに段落の字下げと句読点のぶら下げを加えた、書籍の体裁です。"
       },
       snippetNote: "この設定をそのまま貼り付けられます。",
       debug: "約物クラスと調整位置を表示"
     },
     status: {
       fallbackDemo: "DOMフォールバックを再現中",
-      nativeOnly: "Nativeプリセット：標準CSSのみ",
+      nativeOnly: "nativeモード：標準CSSのみ",
       supplementing: "不足機能を補完中：",
       native: "このブラウザでは標準CSSを使用中",
-      note: "Autoは、ご利用のブラウザが対応している標準CSSを優先します。Fallbackに切り替えると、標準CSSに未対応のブラウザで表示されるはずの補完結果を強制的に描画します。",
+      note: "Autoは、ご利用のブラウザが対応している標準CSSを優先します。Fallbackに切り替えると、標準CSSに未対応の環境で使われるDOM補完の結果を表示します。",
       missingSeparator: "・",
       missing: {
         punctuation: "約物間",
@@ -727,15 +734,15 @@ Mojikumi.stop();`,
     },
     samples: {
       before: {
-        title: "Unadjusted",
-        note: "比較用：約物調整なし"
+        title: "調整なし",
+        note: "約物の間隔を調整せずに表示"
       },
       yakuhan: {
         title: "YakuHanJP",
         note: "約物を半角字形に置き換える従来手法"
       },
       native: {
-        title: "Native CSS",
+        title: "標準 CSS",
         note: "ご利用のブラウザの標準実装"
       },
       mojikumi: {
@@ -752,12 +759,12 @@ Mojikumi.stop();`,
     title: "Benchmarks",
     description: "Mojikumiの処理コストとレイアウトシフトの計測結果",
     eyebrow: "Performance & compatibility",
-    heading: "処理速度と補完量を測る",
+    heading: "処理速度と補完量",
     lead: "Mojikumiは、ブラウザの標準実装が広がるほど処理量が減る設計です。そのため計測では、処理にかかる時間に加えて、補完のために追加されるDOMの量と、組み直しに要するコストも記録します。",
     status: {
       label: "Current status",
-      title: "Chromiumで計測しました",
-      body: "ブラウザが標準実装を持っている場合、10,000字の記事に対してMojikumiが追加する要素は1つだけです。その1つは注入するstyle要素で、本文には何も足していません。字組みのすべてを標準CSSが引き受けたという意味で、これが設計の前提でした。実装を持たないブラウザではフォールバックが動き、処理時間は6倍から9倍になります。FirefoxとWebKitはまだ揃えていないため、下の表のfullはその代役です。",
+      title: "Chromiumでの計測",
+      body: "ブラウザが標準CSSに対応している場合、いずれの計測条件でもMojikumiが追加するのはstyle要素の1つだけです。未対応のブラウザではDOMフォールバックが動作し、処理時間は6倍から9倍になります。FirefoxとWebKitは未計測のため、下の表のfullを未対応時の参考値としています。",
       link: "Playgroundで確かめる"
     },
     results: {
@@ -766,7 +773,7 @@ Mojikumi.stop();`,
       tables: [
         {
           caption: "処理コスト",
-          note: "Chromium 148.0.7778.96、幅1280px、書体はシステム標準のserif。7回実行した中央値です。autoはこのブラウザの読者が実際に受け取る経路、fullはネイティブ実装を使わずフォールバックを強制した経路で、CSS Text Level 4のプロパティを持たないブラウザの代役として測っています。",
+          note: "Chromium 148.0.7778.96、幅1280px、書体はシステム標準のserif。7回実行した中央値です。autoはこのブラウザで通常実行される経路、fullはネイティブ実装を使わずフォールバックを強制した経路で、CSS Text Level 4のプロパティに未対応のブラウザを想定して測っています。",
           table: {
             head: [
               "本文",
@@ -841,7 +848,7 @@ Mojikumi.stop();`,
     },
     matrix: {
       eyebrow: "Matrix",
-      title: "揃える環境",
+      title: "対象環境",
       items: [
         { term: "Chromium", description: "148.0.7778.96 / macOS。計測済み" },
         {
@@ -858,8 +865,8 @@ Mojikumi.stop();`,
     },
     method: {
       label: "Method",
-      title: "再現できる結果だけを公開する",
-      body: "計測コードはリポジトリのscripts/measure-cost.mjsとscripts/measure-shift.mjsで、条件と読み方はBENCHMARKS.mdに書いています。npm run measure:costとnpm run measure:shiftで、お手元でも同じ手順を踏めます。数値は機械に依存するため、絶対値より、条件を変えたときの差のほうを見てください。どちらの計測も、設計上の前提が崩れたときに失敗します。標準実装のあるブラウザでフォールバックの要素が出た場合と、headに置いたタグがシフトを起こした場合です。"
+      title: "計測方法",
+      body: "計測コードはリポジトリのscripts/measure-cost.mjsとscripts/measure-shift.mjsで、条件と読み方はBENCHMARKS.mdに書いています。npm run measure:costとnpm run measure:shiftで、同じ手順を実行できます。数値は環境に依存するため、絶対値より条件を変えたときの差を見てください。標準CSS対応ブラウザでフォールバック要素が生成された場合と、headに置いたタグでレイアウトシフトが起きた場合は失敗する仕組みです。"
     }
   },
   privacy: {
@@ -882,14 +889,14 @@ Mojikumi.stop();`,
         body: [
           "当サイトが保存するのは、localStorageの項目「mojikumi.theme」ひとつだけです。値は「light」または「dark」のいずれかで、選択されたカラーテーマを次回以降の表示に引き継ぐためだけに使用します。外部へ送信することはありません。",
           "この項目はブラウザの設定からいつでも削除できます。削除後は、ご利用のOSの配色設定に従って表示されます。",
-          "Cookieは使用していません。ログイン状態やセッションを保持しないため、そもそも必要としないためです。"
+          "ログイン状態やセッションを保持しないため、Cookieは使用していません。"
         ]
       },
       {
         title: "アクセス解析と広告",
         body: [
           "アクセス解析、広告配信、A/Bテスト、ヒートマップ、セッション録画などのタグおよびSDKは、一切組み込んでいません。どのページが何回閲覧されたかという記録も取得していません。",
-          "ページの読み込み時に実行されるスクリプトは、前回選択されたテーマを復元する処理と、Mojikumi自身の字組み処理の2つだけです。いずれもブラウザ内で完結します。"
+          "ページの読み込み時に実行されるスクリプトは、前回選択されたテーマを復元する処理と、Mojikumiの組版処理の2つだけです。いずれもブラウザ内で完結します。"
         ]
       },
       {
@@ -945,16 +952,16 @@ Mojikumi.stop();`,
         ]
       },
       {
-        title: "字組みの結果に影響する条件",
+        title: "組版の結果に影響する条件",
         body: [
-          "設定が同一であっても、字組みの見え方は、ブラウザの実装状況と、書体が備える約物メトリクス（haltやchwsなど）によって変わります。Mojikumiは動作を確認済みの組み合わせにのみ詰めを適用し、判断のつかない書体では調整を行いません。",
+          "設定が同一であっても、組版の見え方は、ブラウザの実装状況と、書体が備える約物メトリクス（haltやchwsなど）によって変わります。Mojikumiは動作を確認済みの組み合わせにのみ詰めを適用し、対応状況を判定できない書体では調整を行いません。",
           "確認済みとして扱っている組み合わせは、リポジトリのCOMPATIBILITY.mdおよびFONT-MATRIX.mdに記載しています。Benchmarksページに掲載する数値も、手順を公開できるものに限定しています。これらの内容は予告なく更新されることがあります。"
         ]
       },
       {
         title: "Playgroundについて",
         body: [
-          "Playgroundは、字組みの違いを確認するための検証用ツールです。入力された内容がブラウザの外に出ることはありませんが、何を入力するかについての責任は利用者に帰属します。機密情報の入力はお控えください。"
+          "Playgroundは、組版の違いを確認するための検証用ツールです。入力された文章がサーバーへ送信されることはありませんが、何を入力するかについての責任は利用者に帰属します。機密情報の入力はお控えください。"
         ]
       },
       {
@@ -971,7 +978,7 @@ Mojikumi.stop();`,
       {
         title: "お問い合わせ",
         body: [
-          "不具合のご報告、本規約に関するご質問、字組みが正しく表示されない事例のご共有は、GitHubリポジトリのIssuesまでお寄せください。再現可能な文章とブラウザの情報を添えていただけますと、確認がスムーズに進みます。"
+          "不具合のご報告、本規約に関するご質問、組版が正しく表示されない事例のご共有は、GitHubリポジトリのIssuesまでお寄せください。再現可能な文章とブラウザの情報を添えていただけますと、確認がスムーズに進みます。"
         ]
       }
     ]
@@ -980,7 +987,7 @@ Mojikumi.stop();`,
     eyebrow: "Error / 404",
     headlineLead: "この番号のページは",
     headlineAccent: "ありません",
-    lead: "URLが変わったか、まだ書かれていないページかもしれません。下の目次から探し直せます。",
+    lead: "URLが変わったか、存在しないページかもしれません。下の目次から探し直せます。",
     nombreLabel: "Nombre",
     runningHead: "Mojikumi",
     linksLabel: "目次",
@@ -992,7 +999,7 @@ Mojikumi.stop();`,
     ]
   },
   footer: {
-    tagline: "Webの日本語を端正にする",
+    tagline: "Webの日本語を読みやすく整える",
     note: "JLREQ × CSS Text",
     product: "Product",
     project: "Project",
